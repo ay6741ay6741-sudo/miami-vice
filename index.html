@@ -3,46 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NEON KEY: a goofy street game about faking being rich online</title>
-<meta name="description" content="NEON KEY, Friendslop Edition: film your friends, flex rented supercars, post to VYRL, earn Clout, unlock drip. Solo or a party of up to 8. In development for Windows.">
-<meta name="theme-color" content="#070912">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070912'/%3E%3Cpath d='M7 12V7h5M20 7h5v5M25 20v5h-5M12 25H7v-5' fill='none' stroke='%23f4f1ea' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ff3d9a'/%3E%3C/svg%3E">
-<meta property="og:title" content="NEON KEY">
+<title>Miami Vice: a goofy street game about faking being rich online</title>
+<meta name="description" content="Miami Vice is a goofy Miami-style street game about faking being rich online. Film your friends, flex rented supercars, post to VYRL, earn Clout, unlock drip. Solo or a party of up to 8. In development for Windows.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Didot,Bodoni 72,Georgia,serif' font-style='italic' font-size='21' fill='%23f3efe7'%3EM%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Miami Vice">
 <meta property="og:description" content="A goofy Miami-style street game about faking being rich online. In development.">
-<meta property="og:image" content="img/keyart-street-run.webp">
+<meta property="og:image" content="img/keyart-marina-party.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/BodoniModa-Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<!-- the hero intro plays once per visit; without script, or if the script fails, the page shows everything -->
+<script>(function (c) { c.add('js'); try { if (!/[?&]plain/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('mv-intro')) c.add('intro'); } catch (e) {} setTimeout(function () { c.remove('intro'); }, 2500); })(document.documentElement.classList);</script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to the game</a>
 
-<!-- decoration only: background light, grain, progress line, liquid cursor, ripples -->
-<div class="aurora" aria-hidden="true"><i class="a-pink"></i><i class="a-cyan"></i><i class="a-deep"></i></div>
+<!-- decoration only: film grain and the liquid cursor -->
 <div class="grain" aria-hidden="true"></div>
-<div class="prog" id="prog" aria-hidden="true"></div>
 <svg class="defs" aria-hidden="true" width="0" height="0" focusable="false">
   <filter id="gooey" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-    <feGaussianBlur in="SourceGraphic" stdDeviation="6"/>
-    <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="5"/>
+    <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/>
   </filter>
-  <!-- small original shapes for the flex catalogue -->
-  <symbol id="p-note" viewBox="0 0 64 34"><rect x="2" y="2" width="60" height="30" rx="4" fill="currentColor" opacity=".9"/><rect x="7" y="7" width="50" height="20" rx="2" fill="none" stroke="#070912" stroke-opacity=".35" stroke-width="1.5"/><circle cx="32" cy="17" r="6" fill="none" stroke="#070912" stroke-opacity=".45" stroke-width="2"/></symbol>
-  <symbol id="p-spark" viewBox="0 0 40 40"><path d="M20 1c1.6 10.2 8.8 17.4 19 19-10.2 1.6-17.4 8.8-19 19-1.6-10.2-8.8-17.4-19-19C11.2 18.4 18.4 11.2 20 1z" fill="currentColor"/></symbol>
-  <symbol id="p-key" viewBox="0 0 64 28"><circle cx="13" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="5"/><path d="M23 14h38M50 14v9M58 14v7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
-  <symbol id="p-ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 6"/></symbol>
-  <symbol id="p-heart" viewBox="0 0 40 36"><path d="M20 34S2 23 2 11.5C2 6 6.4 2 11.4 2c3.7 0 6.7 2.2 8.6 5.3C21.9 4.2 24.9 2 28.6 2 33.6 2 38 6 38 11.5 38 23 20 34 20 34z" fill="currentColor"/></symbol>
-  <symbol id="p-phone" viewBox="0 0 30 52"><rect x="2" y="2" width="26" height="48" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="15" cy="9" r="2.5" fill="currentColor"/></symbol>
 </svg>
-<div class="goo" id="goo" aria-hidden="true"><i class="g-head"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="goo" id="goo" aria-hidden="true"><i class="g-head"></i><i class="g-drop"></i></div>
 <div class="cur-label" id="curLabel" aria-hidden="true"></div>
-<div class="ripples" id="ripples" aria-hidden="true"></div>
 
 <header class="top" id="nav">
-  <div class="statusbar" aria-label="Status">
-    <span class="sb-l"><i class="rec"></i>REC · NEON KEY · in development</span>
-    <span class="sb-r">Windows · solo or party up to 8</span>
-  </div>
-  <div class="nav glass">
-    <a class="mark" href="#top" aria-label="NEON KEY, back to the top">NEON KEY</a>
+  <div class="nav">
+    <a class="mark" href="#top" aria-label="Miami Vice, back to the top">Miami Vice</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#about">The game</a>
       <a href="#features">Features</a>
@@ -51,212 +42,191 @@
       <a href="#compat">Compatibility</a>
       <a href="#play">Where to play</a>
     </nav>
-    <span class="pill"><i class="rec"></i>In development</span>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav class="menu-sheet glass" aria-label="Sections, menu">
-        <a href="#about">The game</a>
-        <a href="#features">Features</a>
-        <a href="#peeks">Sneak peeks</a>
-        <a href="#city">The city</a>
-        <a href="#compat">Compatibility</a>
-        <a href="#play">Where to play</a>
+    <span class="nav-status">In development</span>
+    <details class="menu" id="menu">
+      <summary><span class="m-open">Menu</span><span class="m-close">Close</span></summary>
+      <nav class="menu-sheet" aria-label="Sections, menu">
+        <a href="#about"><span>The game</span></a>
+        <a href="#features"><span>Features</span></a>
+        <a href="#peeks"><span>Sneak peeks</span></a>
+        <a href="#city"><span>The city</span></a>
+        <a href="#compat"><span>Compatibility</span></a>
+        <a href="#play"><span>Where to play</span></a>
+        <p class="menu-note">In development</p>
       </nav>
     </details>
   </div>
 </header>
 
 <main>
-<!-- hero: one sentence next to one framed picture, inside the phone viewfinder -->
-<section class="hero" id="top" data-tint="pink" aria-labelledby="title">
-  <div class="hero-copy" id="heroCopy">
-    <p class="edition">Friendslop Edition</p>
-    <h1 class="title" id="title"><span class="t-neon">NEON</span> <span class="t-key">KEY</span></h1>
-    <p class="pitch">A goofy Miami-style street game about faking being rich online.</p>
-    <div class="cta">
-      <a class="btn solid magnet" href="#about" data-cur="Go"><span>See the game</span></a>
-      <a class="btn ghost magnet" href="#play" data-cur="Go"><span>Where to play</span></a>
-    </div>
-    <p class="status">Windows · up to 8 players · in development</p>
+<!-- hero: the yacht, full bleed, and the wordmark -->
+<section class="hero" id="top" aria-labelledby="title">
+  <div class="hero-media" id="heroMedia">
+    <img id="heroImg" src="img/keyart-marina-party-s.webp" srcset="img/keyart-marina-party-s.webp 800w, img/keyart-marina-party.webp 1376w" sizes="100vw" width="1376" height="768" alt="Concept art: a lit-up yacht party in a marina at night, the city skyline behind" fetchpriority="high" decoding="async">
   </div>
-  <figure class="hero-shot">
-    <div class="vf" id="heroVf">
-      <div class="vf-bg" id="heroBg">
-        <img src="img/keyart-street-run-s.webp" srcset="img/keyart-street-run-s.webp 800w, img/keyart-street-run.webp 1376w" sizes="(min-width: 901px) 60vw, 100vw" width="1376" height="768" alt="Concept art: a blue supercar speeding down a neon-lit street lined with palm trees at night" fetchpriority="high" decoding="async">
-      </div>
-      <div class="vf-leak" id="heroLeak" aria-hidden="true"></div>
-      <div class="vf-blobs" aria-hidden="true"><i></i><i></i></div>
-      <svg class="vf-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15V3h9M88 3h9v12M97 85v12h-9M12 97H3V85"/></svg>
-      <div class="reticle" aria-hidden="true"><i></i></div>
-      <div class="osd-top" aria-hidden="true">
-        <span class="osd"><i class="rec"></i>REC <b class="tc" data-tc>00:00:00:00</b></span>
-        <span class="osd clout">CLOUT <b data-clout>000000</b></span>
-      </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-copy" id="heroCopy">
+    <h1 class="wordmark" id="title"><span class="wm-w">Miami</span> <span class="wm-w">Vice</span></h1>
+    <p class="pitch">A goofy Miami-style street game about faking being rich online.</p>
+    <ul class="hero-facts" aria-label="At a glance">
+      <li>Windows</li>
+      <li>Solo or a party of up to 8</li>
+      <li>In development</li>
+    </ul>
+    <div class="cta">
+      <a class="btn magnet" href="#about">See the game</a>
+      <a class="tlink" href="#play">Where to play</a>
     </div>
-    <figcaption><span class="tag">Concept art</span> A blue supercar on a neon strip</figcaption>
-  </figure>
+  </div>
+  <p class="hero-cap">Concept art</p>
 </section>
 
-<!-- what kind of game it is (paper feed band) -->
-<section class="about paper" id="about" data-tint="pink" aria-labelledby="aboutH">
-  <div class="paper-glow" aria-hidden="true"><i></i><i></i></div>
-  <div class="about-in">
-    <div class="about-copy">
-      <p class="post-head"><i class="ava"></i><b>VYRL</b> · What it is</p>
-      <h2 class="big-line" id="aboutH">Fake rich, <em>actually broke.</em></h2>
-      <p class="lede">NEON KEY is a goofy Miami-style street game about faking being rich online. The Friendslop Edition is multiplayer-first, for 4 to 8 players. Solo works too, with AI friends.</p>
-      <p class="lede">Every luxury has a cheap tell.</p>
+<!-- what it is: the luxury claim, and the fine print -->
+<section class="about" id="about" aria-labelledby="aboutH">
+  <div class="about-top">
+    <h2 class="statement split" id="aboutH">Fake rich.<br>Actually broke.</h2>
+    <div class="about-body up">
+      <p class="lede">Miami Vice is a goofy Miami-style street game about faking being rich online. It is multiplayer-first, for parties of up to 8 friends. Solo works too, with AI friends.</p>
+      <p>Every luxury has a cheap tell.</p>
     </div>
-    <div class="tells">
-      <div class="tell glass">
-        <div class="hang" id="hang" aria-hidden="true"><i></i><span>Rental<b>Back by 6 pm</b></span></div>
-        <h3>The supercar</h3><p>It is a rental. It goes back by 6 pm.</p>
-      </div>
-      <div class="tell glass">
-        <div class="cash" id="cash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <h3>The cash</h3><p>It is glued. <button class="linkish" type="button" id="rain">Try to make it rain</button> <span class="rain-note" id="rainNote" aria-live="polite"></span></p>
+  </div>
+  <div class="claim-grid">
+    <figure class="claim-fig">
+      <div class="ph pic"><img src="img/keyart-street-run-s.webp" srcset="img/keyart-street-run-s.webp 800w, img/keyart-street-run.webp 1376w" sizes="(min-width: 901px) 56vw, 100vw" width="1376" height="768" alt="Concept art: a blue supercar speeding down a palm-lined street at night" loading="lazy" decoding="async"></div>
+      <figcaption>A supercar on the strip. Concept art.</figcaption>
+    </figure>
+    <div class="claims">
+      <p class="claim split">The supercar<sup>*</sup></p>
+      <p class="claim split">The cash<sup>**</sup></p>
+      <div class="fine up">
+        <p>*Rental. Back by 6 pm.</p>
+        <p>**Glued.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- the loop: a real five-step sequence -->
-<section class="loop" id="game" data-tint="pink" aria-labelledby="loopH">
+<section class="loop" id="game" aria-labelledby="loopH">
   <div class="loop-pin">
     <div class="loop-text">
-      <p class="osd"><i class="rec"></i>REC · The loop</p>
-      <h2 class="split" id="loopH">Film it, flex it, post it.</h2>
+      <h2 class="split" id="loopH">Film it, flex&nbsp;it, post&nbsp;it.</h2>
       <ol class="steps" id="steps">
-        <li><b>1</b><div><h3>Film</h3><p>Film your friends tripping over curbs.</p></div>
-          <figure class="step-fig"><img src="img/keyart-phone-flex-s.webp" srcset="img/keyart-phone-flex-s.webp 800w, img/keyart-phone-flex.webp 1376w" sizes="(min-width: 901px) 50vw, 100vw" width="1376" height="768" alt="Concept art: two hands film a mint-green car on a neon street with a phone" loading="lazy" decoding="async"><span class="tag">Concept art</span></figure></li>
-        <li><b>2</b><div><h3>Flex</h3><p>Flex cash and rented supercars on camera.</p></div>
-          <figure class="step-fig"><img src="img/key-night-run-s.webp" srcset="img/key-night-run-s.webp 800w, img/key-night-run.webp 1280w" sizes="(min-width: 901px) 50vw, 100vw" width="1280" height="720" alt="Concept art: supercars on a night road" loading="lazy" decoding="async"><span class="tag">Concept art</span></figure></li>
-        <li><b>3</b><div><h3>Post</h3><p>Post the clip to VYRL, the in-game social app.</p></div>
-          <figure class="step-fig"><img src="img/vyrl-app-s.webp" srcset="img/vyrl-app-s.webp 800w, img/vyrl-app.webp 1376w" sizes="(min-width: 901px) 50vw, 100vw" width="1376" height="768" alt="Concept art: a billboard for VYRL, the made-up in-game social app, reading: Post it before it happens." loading="lazy" decoding="async"><span class="tag">Concept art</span></figure></li>
-        <li><b>4</b><div><h3>Earn Clout</h3><p>Clips on VYRL earn Clout.</p></div>
-          <figure class="step-fig"><img src="img/keyart-rooftop-club-s.webp" srcset="img/keyart-rooftop-club-s.webp 800w, img/keyart-rooftop-club.webp 1376w" sizes="(min-width: 901px) 50vw, 100vw" width="1376" height="768" alt="Concept art: a rooftop pool party at night" loading="lazy" decoding="async"><span class="osd clout big" aria-hidden="true">CLOUT <b data-clout>000000</b></span><span class="tag">Concept art</span></figure></li>
-        <li><b>5</b><div><h3>Unlock drip</h3><p>Clout unlocks drip, the game's cosmetics.</p></div>
-          <figure class="step-fig"><img src="img/env-garage-showroom-s.webp" srcset="img/env-garage-showroom-s.webp 800w, img/env-garage-showroom.webp 1280w" sizes="(min-width: 901px) 50vw, 100vw" width="1280" height="720" alt="Concept art: a garage showroom" loading="lazy" decoding="async"><span class="osd unlocked" aria-hidden="true">Drip unlocked</span><span class="tag">Concept art</span></figure></li>
+        <li><b class="num">1</b><div><h3>Film</h3><p>Film your friends tripping over curbs.</p></div>
+          <figure class="step-fig"><div class="ph"><img src="img/keyart-phone-flex-s.webp" srcset="img/keyart-phone-flex-s.webp 800w, img/keyart-phone-flex.webp 1376w" sizes="(min-width: 901px) 50vw, 100vw" width="1376" height="768" alt="Concept art: two hands film a mint-green car on a neon street with a phone" loading="lazy" decoding="async"></div><figcaption>Phone up on the strip. Concept art.</figcaption></figure></li>
+        <li><b class="num">2</b><div><h3>Flex</h3><p>Flex cash and rented supercars on camera.</p></div>
+          <figure class="step-fig"><div class="ph"><img src="img/key-night-run-s.webp" srcset="img/key-night-run-s.webp 800w, img/key-night-run.webp 1280w" sizes="(min-width: 901px) 50vw, 100vw" width="1280" height="720" alt="Concept art: supercars on a night road" loading="lazy" decoding="async"></div><figcaption>Supercars on a night road. Concept art.</figcaption></figure></li>
+        <li><b class="num">3</b><div><h3>Post</h3><p>Post the clip to VYRL, the in-game social app.</p></div>
+          <figure class="step-fig"><div class="ph"><img src="img/vyrl-app-s.webp" srcset="img/vyrl-app-s.webp 800w, img/vyrl-app.webp 1376w" sizes="(min-width: 901px) 50vw, 100vw" width="1376" height="768" alt="Concept art: a billboard for VYRL, the made-up in-game social app, reading: Post it before it happens." loading="lazy" decoding="async"></div><figcaption>A VYRL billboard. Concept art.</figcaption></figure></li>
+        <li><b class="num">4</b><div><h3>Earn Clout</h3><p>Clips on VYRL earn Clout.</p></div>
+          <figure class="step-fig"><div class="ph"><img src="img/keyart-rooftop-club-s.webp" srcset="img/keyart-rooftop-club-s.webp 800w, img/keyart-rooftop-club.webp 1376w" sizes="(min-width: 901px) 50vw, 100vw" width="1376" height="768" alt="Concept art: a rooftop pool party at night" loading="lazy" decoding="async"></div><figcaption>Rooftop pool, night. Concept art.</figcaption></figure></li>
+        <li><b class="num">5</b><div><h3>Unlock drip</h3><p>Clout unlocks drip, the game's cosmetics.</p></div>
+          <figure class="step-fig"><div class="ph"><img src="img/env-garage-showroom-s.webp" srcset="img/env-garage-showroom-s.webp 800w, img/env-garage-showroom.webp 1280w" sizes="(min-width: 901px) 50vw, 100vw" width="1280" height="720" alt="Concept art: a garage showroom" loading="lazy" decoding="async"></div><figcaption>Garage showroom. Concept art.</figcaption></figure></li>
       </ol>
+      <div class="stage-bar" aria-hidden="true"><i id="stageBar"></i></div>
     </div>
-    <div class="loop-stage" id="loopStage" aria-hidden="true">
-      <div class="osd-top"><span class="osd"><i class="rec"></i>REC <b class="tc" data-tc>00:00:00:00</b></span><span class="osd" id="stepName">Film</span></div>
-      <div class="stage-bar"><i id="stageBar"></i></div>
-    </div>
+    <div class="loop-stage" id="loopStage"></div>
   </div>
 </section>
 
-<!-- features in the build: solo and party (paper feed band) -->
-<section class="features paper" id="features" data-tint="cyan" aria-labelledby="featH">
-  <div class="paper-glow" aria-hidden="true"><i></i><i></i></div>
+<!-- features in the build: solo and party -->
+<section class="features" id="features" aria-labelledby="featH">
   <div class="head">
-    <p class="post-head"><i class="ava"></i><b>VYRL</b> · In the build today</p>
-    <h2 class="split" id="featH">What you can already do.</h2>
-    <p class="lede">All of this is in the current build, straight from the in-game controls screen.</p>
+    <h2 class="split" id="featH">In the build today.</h2>
+    <p class="lede up">All of this is in the current build, straight from the in-game controls screen.</p>
   </div>
-  <ul class="feat-grid">
-    <li class="feat glass tilt up">
-      <div class="keys"><kbd class="key" data-code="KeyF">F</kbd><kbd class="key" data-code="KeyR">R</kbd><kbd class="key" data-code="KeyC">C</kbd></div>
-      <h3>Filming</h3><p>Phone up, hold right mouse to aim, record, then stop and post. A comfort camera takes the sway out.</p></li>
-    <li class="feat glass tilt up">
-      <div class="keys"><kbd class="key" data-code="KeyG">G</kbd><kbd class="key" data-code="KeyE">E</kbd></div>
-      <h3>Flexing</h3><p>Make it rain, or pose at the supercar on the pad.</p></li>
-    <li class="feat glass tilt up">
-      <div class="keys"><kbd class="key" data-code="KeyR">R</kbd><span class="clout-chip">Clout</span></div>
-      <h3>VYRL clips and Clout</h3><p>Stop recording and post the clip to VYRL, the in-game social app. Clips earn Clout.</p></li>
-    <li class="feat glass tilt up">
-      <div class="keys"><kbd class="key wide" data-code="Tab">Tab</kbd></div>
-      <h3>Drip locker</h3><p>Your cosmetics, with friend and category switching.</p></li>
-    <li class="feat glass tilt up">
-      <div class="keys"><kbd class="key menu-key">Creator</kbd></div>
-      <h3>Character creator</h3><p>Build your character from the title screen.</p></li>
-    <li class="feat glass tilt up">
-      <div class="keys"><kbd class="key menu-key">Solo</kbd></div>
-      <h3>Solo with AI friends</h3><p>No party tonight? Solo works too, with AI friends.</p></li>
-    <li class="feat glass tilt up">
-      <div class="keys"><kbd class="key menu-key">Party up</kbd><span class="code" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-      <h3>Party up with a code</h3><p>Up to 8 players. The host gets a 6-character code and friends join with it. Tested with 2 to 3 players so far.</p></li>
-    <li class="feat glass tilt up">
-      <div class="keys"><kbd class="key" data-code="KeyG">G</kbd><kbd class="key" data-code="KeyE">E</kbd><kbd class="key" data-code="KeyH">H</kbd><kbd class="key" data-code="KeyJ">J</kbd></div>
-      <h3>Party pranks</h3><p>Make it rain flex-off, group supercar pose, shove the friend in front, spill champagne.</p></li>
+  <ul class="feat-list">
+    <li class="up"><div><h3>Filming</h3><p>Phone up, hold right mouse to aim, record, then stop and post. A comfort camera takes the sway out.</p></div>
+      <div class="keys"><kbd class="key" data-code="KeyF">F</kbd><kbd class="key" data-code="KeyR">R</kbd><kbd class="key" data-code="KeyC">C</kbd></div></li>
+    <li class="up"><div><h3>Flexing</h3><p>Make it rain, or pose at the supercar on the pad.</p></div>
+      <div class="keys"><kbd class="key" data-code="KeyG">G</kbd><kbd class="key" data-code="KeyE">E</kbd></div></li>
+    <li class="up"><div><h3>VYRL clips and Clout</h3><p>Stop recording and post the clip to VYRL, the in-game social app. Clips earn Clout.</p></div>
+      <div class="keys"><kbd class="key" data-code="KeyR">R</kbd></div></li>
+    <li class="up"><div><h3>Drip locker</h3><p>Your cosmetics, with friend and category switching.</p></div>
+      <div class="keys"><kbd class="key word" data-code="Tab">Tab</kbd></div></li>
+    <li class="up"><div><h3>Character creator</h3><p>Build your character from the title screen.</p></div>
+      <div class="keys"><kbd class="key word">Creator</kbd></div></li>
+    <li class="up"><div><h3>Solo with AI friends</h3><p>No party tonight? Solo works too, with AI friends.</p></div>
+      <div class="keys"><kbd class="key word">Solo</kbd></div></li>
+    <li class="up"><div><h3>Party up with a code</h3><p>Up to 8 players. The host gets a 6-character code and friends join with it. Tested with 2 to 3 players so far.</p></div>
+      <div class="keys"><kbd class="key word">Party up</kbd></div></li>
+    <li class="up"><div><h3>Party pranks</h3><p>Make it rain flex-off, group supercar pose, shove the friend in front, spill champagne.</p></div>
+      <div class="keys"><kbd class="key" data-code="KeyG">G</kbd><kbd class="key" data-code="KeyE">E</kbd><kbd class="key" data-code="KeyH">H</kbd><kbd class="key" data-code="KeyJ">J</kbd></div></li>
   </ul>
 </section>
 
 <!-- the flex catalogue: made-up brands, one slide each. Without motion it is a swipeable row. -->
 <section class="cat" id="catalogue" aria-labelledby="catH" aria-roledescription="carousel">
   <div class="cat-bar">
-    <p class="osd"><i class="rec"></i>REC · The flex catalogue</p>
-    <h2 class="cat-h" id="catH">Made-up brands inside the game</h2>
+    <h2 class="split" id="catH">The flex catalogue.</h2>
     <div class="cat-ctrl" id="catCtrl" hidden>
-      <span class="osd cat-count" aria-hidden="true"><b id="catNum">01</b> / 07</span>
-      <button class="round" type="button" id="catPrev" aria-label="Previous brand">&larr;</button>
-      <button class="round" type="button" id="catNext" aria-label="Next brand">&rarr;</button>
+      <span class="cat-count" aria-hidden="true"><span id="catNum">01</span> / 07</span>
+      <button class="tbtn" type="button" id="catPrev" aria-label="Previous brand">Previous</button>
+      <button class="tbtn" type="button" id="catNext" aria-label="Next brand">Next</button>
     </div>
   </div>
   <ul class="cat-row" id="catRow">
-    <li data-bg="#0c2a2e" data-ac="#27e0e6" data-pieces="key note spark note ring spark"><figure><img src="img/velocci-poster-s.webp" width="768" height="1374" alt="Concept art: a poster for Velocci, a made-up car brand, in a bus shelter at night" loading="lazy" decoding="async"><span class="tag">Concept art</span></figure><h3>Velocci</h3><p>Made-up brand inside the game.</p></li>
-    <li data-bg="#2e0c22" data-ac="#ff7ab8" data-pieces="spark heart spark note heart spark"><figure><img src="img/dripstep-sneaker-s.webp" width="768" height="1374" alt="Concept art: a poster for Dripstep, a made-up sneaker brand, on an alley wall" loading="lazy" decoding="async"><span class="tag">Concept art</span></figure><h3>Dripstep</h3><p>Made-up brand inside the game.</p></li>
-    <li data-bg="#102a1c" data-ac="#d9a36a" data-pieces="ring note spark ring note spark"><figure><img src="img/maison-maybe-watch-s.webp" width="768" height="1374" alt="Concept art: a poster for Maison Maybe, a made-up watch brand, in a marble lobby" loading="lazy" decoding="async"><span class="tag">Concept art</span></figure><h3>Maison Maybe</h3><p>Made-up brand inside the game.</p></li>
-    <li data-bg="#2b0a3a" data-ac="#ff3d9a" data-pieces="phone heart heart spark phone ring"><figure><img src="img/vyrl-poster-s.webp" width="768" height="1374" alt="Concept art: a tall poster for VYRL, the made-up in-game social app" loading="lazy" decoding="async"><span class="tag">Concept art</span></figure><h3>VYRL</h3><p>The in-game social app. "Post it before it happens."</p></li>
-    <li class="wide" data-bg="#071f3d" data-ac="#27e0e6" data-pieces="spark ring spark heart spark ring"><figure><img src="img/neon-tide-drink-s.webp" srcset="img/neon-tide-drink-s.webp 800w, img/neon-tide-drink.webp 1376w" sizes="(min-width: 901px) 30vw, 70vw" width="1376" height="768" alt="Concept art: a billboard for Neon Tide, a made-up drink brand, by a palm-lined road at night" loading="lazy" decoding="async"><span class="tag">Concept art</span></figure><h3>Neon Tide</h3><p>Made-up brand inside the game.</p></li>
-    <li class="wide" data-bg="#3a1706" data-ac="#ff9a3d" data-pieces="key note key spark note ring"><figure><img src="img/ardente-hypercar-s.webp" srcset="img/ardente-hypercar-s.webp 800w, img/ardente-hypercar.webp 1376w" sizes="(min-width: 901px) 30vw, 70vw" width="1376" height="768" alt="Concept art: a billboard for Ardente, a made-up hypercar brand, reading: Zero to famous." loading="lazy" decoding="async"><span class="tag">Concept art</span></figure><h3>Ardente</h3><p>Made-up brand inside the game. "Zero to famous."</p></li>
-    <li class="wide" data-bg="#1d1446" data-ac="#b89cff" data-pieces="spark ring note spark heart ring"><figure><img src="img/skydeck54-club-s.webp" srcset="img/skydeck54-club-s.webp 800w, img/skydeck54-club.webp 1376w" sizes="(min-width: 901px) 30vw, 70vw" width="1376" height="768" alt="Concept art: a giant screen for Skydeck 54, a made-up rooftop club, on a tower by the water" loading="lazy" decoding="async"><span class="tag">Concept art</span></figure><h3>Skydeck 54</h3><p>Made-up brand inside the game.</p></li>
+    <li data-tone="#111614"><figure><div class="ph"><img src="img/velocci-poster-s.webp" width="768" height="1374" alt="Concept art: a poster for Velocci, a made-up car brand, in a bus shelter at night" loading="lazy" decoding="async"></div></figure><h3>Velocci</h3><p>Made-up brand inside the game.</p></li>
+    <li data-tone="#171112"><figure><div class="ph"><img src="img/dripstep-sneaker-s.webp" width="768" height="1374" alt="Concept art: a poster for Dripstep, a made-up sneaker brand, on an alley wall" loading="lazy" decoding="async"></div></figure><h3>Dripstep</h3><p>Made-up brand inside the game.</p></li>
+    <li data-tone="#131510"><figure><div class="ph"><img src="img/maison-maybe-watch-s.webp" width="768" height="1374" alt="Concept art: a poster for Maison Maybe, a made-up watch brand, in a marble lobby" loading="lazy" decoding="async"></div></figure><h3>Maison Maybe</h3><p>Made-up brand inside the game.</p></li>
+    <li data-tone="#141117"><figure><div class="ph"><img src="img/vyrl-poster-s.webp" width="768" height="1374" alt="Concept art: a tall poster for VYRL, the made-up in-game social app" loading="lazy" decoding="async"></div></figure><h3>VYRL</h3><p>The in-game social app. "Post it before it happens."</p></li>
+    <li class="wide" data-tone="#0f1317"><figure><div class="ph"><img src="img/neon-tide-drink-s.webp" srcset="img/neon-tide-drink-s.webp 800w, img/neon-tide-drink.webp 1376w" sizes="(min-width: 901px) 46vw, 86vw" width="1376" height="768" alt="Concept art: a billboard for Neon Tide, a made-up drink brand, by a palm-lined road at night" loading="lazy" decoding="async"></div></figure><h3>Neon Tide</h3><p>Made-up brand inside the game.</p></li>
+    <li class="wide" data-tone="#17120e"><figure><div class="ph"><img src="img/ardente-hypercar-s.webp" srcset="img/ardente-hypercar-s.webp 800w, img/ardente-hypercar.webp 1376w" sizes="(min-width: 901px) 46vw, 86vw" width="1376" height="768" alt="Concept art: a billboard for Ardente, a made-up hypercar brand, reading: Zero to famous." loading="lazy" decoding="async"></div></figure><h3>Ardente</h3><p>Made-up brand inside the game. "Zero to famous."</p></li>
+    <li class="wide" data-tone="#121119"><figure><div class="ph"><img src="img/skydeck54-club-s.webp" srcset="img/skydeck54-club-s.webp 800w, img/skydeck54-club.webp 1376w" sizes="(min-width: 901px) 46vw, 86vw" width="1376" height="768" alt="Concept art: a giant screen for Skydeck 54, a made-up rooftop club, on a tower by the water" loading="lazy" decoding="async"></div></figure><h3>Skydeck 54</h3><p>Made-up brand inside the game.</p></li>
   </ul>
   <!-- the stage is filled from the row above by site.js -->
   <div class="cat-stage" id="catStage" hidden>
     <p class="cat-word" id="catWord" aria-hidden="true"></p>
-    <div class="cat-pieces" id="catPieces" aria-hidden="true"></div>
-    <div class="cat-hero tilt" id="catHero" data-cur="Open"><img id="catImg" src="img/velocci-poster-s.webp" alt="" width="768" height="1374"><span class="tag">Concept art</span></div>
+    <div class="cat-hero" id="catHero" data-cur="Open"><div class="cat-tilt" id="catTilt"><img id="catImg" src="img/velocci-poster-s.webp" alt="" width="768" height="1374"></div></div>
     <div class="cat-copy" id="catCopy" aria-live="polite">
       <h3 id="catName">Velocci</h3>
       <p id="catLine">Made-up brand inside the game.</p>
-      <button class="btn pill magnet" type="button" id="catOpen" data-cur="Open"><span>Open the poster</span></button>
+      <button class="tlink" type="button" id="catOpen">Open the poster</button>
     </div>
-    <div class="cat-thumbs" id="catThumbs" aria-label="Next brands"></div>
+  </div>
+  <div class="cat-foot" id="catFoot" hidden>
+    <p class="cap">Made-up brand inside the game. Concept art.</p>
+    <div class="cat-thumbs" id="catThumbs" aria-label="Brands"></div>
   </div>
 </section>
 
-<!-- sneak peeks: the camera roll, short numbered captions -->
-<section class="peeks" id="peeks" data-tint="pink" aria-labelledby="peekH">
+<!-- sneak peeks: the camera roll -->
+<section class="peeks" id="peeks" aria-labelledby="peekH">
   <div class="peeks-pin">
     <div class="head">
-      <p class="osd"><i class="rec"></i>Camera roll</p>
       <h2 class="split" id="peekH">Sneak peeks.</h2>
-      <p class="lede">Every picture on this page is concept art, not gameplay. No gameplay pictures are shown yet. Tap a picture to open it.</p>
+      <p class="lede up">Every picture on this page is concept art, not gameplay. No gameplay pictures are shown yet. Tap a picture to open it.</p>
     </div>
     <ul class="roll" id="roll">
-      <li><button class="shot" type="button" data-cur="View"><img src="img/keyart-marina-party-s.webp" srcset="img/keyart-marina-party-s.webp 800w, img/keyart-marina-party.webp 1376w" sizes="(min-width: 901px) 34vw, 82vw" width="1376" height="768" alt="Concept art: a yacht party" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>01</b> Yacht party</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/key-marina-party-s.webp" srcset="img/key-marina-party-s.webp 800w, img/key-marina-party.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: a yacht with fireworks" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>02</b> Yacht with fireworks</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-nightclub-interior-s.webp" srcset="img/env-nightclub-interior-s.webp 800w, img/env-nightclub-interior.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: a nightclub interior" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>03</b> Nightclub</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-arena-plaza-night-s.webp" srcset="img/env-arena-plaza-night-s.webp 800w, img/env-arena-plaza-night.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: an arena plaza at night" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>04</b> Arena plaza, night</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-baywalk-night-s.webp" srcset="img/env-baywalk-night-s.webp 800w, img/env-baywalk-night.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: a baywalk at night" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>05</b> Baywalk, night</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-causeway-dusk-s.webp" srcset="img/env-causeway-dusk-s.webp 800w, img/env-causeway-dusk.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: a causeway at dusk" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>06</b> Causeway, dusk</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-gas-station-night-s.webp" srcset="img/env-gas-station-night-s.webp 800w, img/env-gas-station-night.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: a gas station at night" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>07</b> Gas station, night</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-heliport-dawn-s.webp" srcset="img/env-heliport-dawn-s.webp 800w, img/env-heliport-dawn.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: a heliport at dawn" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>08</b> Heliport, dawn</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-marina-megayacht-night-s.webp" srcset="img/env-marina-megayacht-night-s.webp 800w, img/env-marina-megayacht-night.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: a megayacht in the marina at night" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>09</b> Marina, night</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-midtown-murals-s.webp" srcset="img/env-midtown-murals-s.webp 800w, img/env-midtown-murals.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: a midtown street with murals" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>10</b> Midtown murals</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-parking-rooftop-s.webp" srcset="img/env-parking-rooftop-s.webp 800w, img/env-parking-rooftop.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: a rooftop parking deck" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>11</b> Rooftop parking</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-penthouse-night-s.webp" srcset="img/env-penthouse-night-s.webp 800w, img/env-penthouse-night.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: a penthouse at night" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>12</b> Penthouse, night</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-rooftop-club-night-s.webp" srcset="img/env-rooftop-club-night-s.webp 800w, img/env-rooftop-club-night.webp 1280w" sizes="(min-width: 901px) 34vw, 82vw" width="1280" height="720" alt="Concept art: a rooftop club at night" loading="lazy" decoding="async"><span class="tag" aria-hidden="true">Concept art</span></button><p class="cap"><b>13</b> Rooftop club, night</p></li>
+      <li><button class="shot" type="button" data-cur="View"><img src="img/keyart-marina-party-s.webp" srcset="img/keyart-marina-party-s.webp 800w, img/keyart-marina-party.webp 1376w" sizes="(min-width: 901px) 44vw, 84vw" width="1376" height="768" alt="Concept art: a yacht party" loading="lazy" decoding="async"></button><p class="cap">Yacht party. Concept art.</p></li>
+      <li><button class="shot" type="button" data-cur="View"><img src="img/key-marina-party-s.webp" srcset="img/key-marina-party-s.webp 800w, img/key-marina-party.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a yacht with fireworks" loading="lazy" decoding="async"></button><p class="cap">Yacht with fireworks. Concept art.</p></li>
+      <li><button class="shot" type="button" data-cur="View"><img src="img/env-nightclub-interior-s.webp" srcset="img/env-nightclub-interior-s.webp 800w, img/env-nightclub-interior.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a nightclub interior" loading="lazy" decoding="async"></button><p class="cap">Nightclub. Concept art.</p></li>
+      <li><button class="shot" type="button" data-cur="View"><img src="img/env-arena-plaza-night-s.webp" srcset="img/env-arena-plaza-night-s.webp 800w, img/env-arena-plaza-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: an arena plaza at night" loading="lazy" decoding="async"></button><p class="cap">Arena plaza at night. Concept art.</p></li>
+      <li><button class="shot" type="button" data-cur="View"><img src="img/env-baywalk-night-s.webp" srcset="img/env-baywalk-night-s.webp 800w, img/env-baywalk-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a baywalk at night" loading="lazy" decoding="async"></button><p class="cap">Baywalk at night. Concept art.</p></li>
+      <li><button class="shot" type="button" data-cur="View"><img src="img/env-causeway-dusk-s.webp" srcset="img/env-causeway-dusk-s.webp 800w, img/env-causeway-dusk.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a causeway at dusk" loading="lazy" decoding="async"></button><p class="cap">Causeway at dusk. Concept art.</p></li>
+      <li><button class="shot" type="button" data-cur="View"><img src="img/env-gas-station-night-s.webp" srcset="img/env-gas-station-night-s.webp 800w, img/env-gas-station-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a gas station at night" loading="lazy" decoding="async"></button><p class="cap">Gas station at night. Concept art.</p></li>
+      <li><button class="shot" type="button" data-cur="View"><img src="img/env-heliport-dawn-s.webp" srcset="img/env-heliport-dawn-s.webp 800w, img/env-heliport-dawn.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a heliport at dawn" loading="lazy" decoding="async"></button><p class="cap">Heliport at dawn. Concept art.</p></li>
+      <li><button class="shot" type="button" data-cur="View"><img src="img/env-marina-megayacht-night-s.webp" srcset="img/env-marina-megayacht-night-s.webp 800w, img/env-marina-megayacht-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a megayacht in the marina at night" loading="lazy" decoding="async"></button><p class="cap">Marina at night. Concept art.</p></li>
+      <li><button class="shot" type="button" data-cur="View"><img src="img/env-penthouse-night-s.webp" srcset="img/env-penthouse-night-s.webp 800w, img/env-penthouse-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a penthouse at night" loading="lazy" decoding="async"></button><p class="cap">Penthouse at night. Concept art.</p></li>
+      <li><button class="shot" type="button" data-cur="View"><img src="img/env-rooftop-club-night-s.webp" srcset="img/env-rooftop-club-night-s.webp 800w, img/env-rooftop-club-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a rooftop club at night" loading="lazy" decoding="async"></button><p class="cap">Rooftop club at night. Concept art.</p></li>
     </ul>
   </div>
 </section>
 
 <!-- the city: five named street spots, and the brand names running past -->
-<section class="city" id="city" data-tint="cyan" aria-labelledby="cityH">
-  <figure class="city-bg par" aria-hidden="true"><img src="img/env-neon-beach-strip-s.webp" srcset="img/env-neon-beach-strip-s.webp 800w, img/env-neon-beach-strip.webp 1280w" sizes="100vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="tag">Concept art</span></figure>
+<section class="city" id="city" aria-labelledby="cityH">
   <div class="head">
-    <p class="osd"><i class="rec"></i>REC · The city</p>
     <h2 class="split" id="cityH">Five spots to be seen.</h2>
-    <p class="lede">The named street spots in the build today.</p>
+    <p class="lede up">The named street spots in the build today. The pictures are concept art of the city, not of the spots themselves.</p>
   </div>
-  <ul class="spots">
-    <li><span class="sp-o">Main Character Circle</span><span class="sp-f" aria-hidden="true">Main Character Circle</span></li>
-    <li><span class="sp-o">Trip Strip</span><span class="sp-f" aria-hidden="true">Trip Strip</span></li>
-    <li><span class="sp-o">Rental Flex Lot</span><span class="sp-f" aria-hidden="true">Rental Flex Lot</span></li>
-    <li><span class="sp-o">Clout Row</span><span class="sp-f" aria-hidden="true">Clout Row</span></li>
-    <li><span class="sp-o">Broke Beach Promenade</span><span class="sp-f" aria-hidden="true">Broke Beach Promenade</span></li>
+  <ul class="spots" id="spots">
+    <li><span class="spot-name">Main Character Circle</span><span class="spot-pic"><img src="img/env-arena-plaza-night-s.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span></li>
+    <li><span class="spot-name">Trip Strip</span><span class="spot-pic"><img src="img/env-neon-beach-strip-s.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span></li>
+    <li><span class="spot-name">Rental Flex Lot</span><span class="spot-pic"><img src="img/env-parking-rooftop-s.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span></li>
+    <li><span class="spot-name">Clout Row</span><span class="spot-pic"><img src="img/env-midtown-murals-s.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span></li>
+    <li><span class="spot-name">Broke Beach Promenade</span><span class="spot-pic"><img src="img/env-baywalk-night-s.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span></li>
   </ul>
+  <div class="spot-float" id="spotFloat" aria-hidden="true"><img src="img/env-arena-plaza-night-s.webp" width="1280" height="720" alt=""></div>
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marquee">
       <span>VYRL</span><span>Velocci</span><span>Ardente</span><span>Skydeck 54</span><span>Neon Tide</span><span>Dripstep</span><span>Maison Maybe</span>
@@ -265,96 +235,89 @@
   </div>
 </section>
 
-<!-- confirmed, not announced, planned (paper feed band) -->
-<section class="facts paper" id="facts" data-tint="cyan" aria-labelledby="factsH">
-  <div class="paper-glow" aria-hidden="true"><i></i><i></i></div>
+<!-- confirmed, not announced, planned -->
+<section class="facts" id="facts" aria-labelledby="factsH">
   <div class="head">
-    <p class="post-head"><i class="ava"></i><b>VYRL</b> · Straight answers</p>
     <h2 class="split" id="factsH">Confirmed, and not yet.</h2>
   </div>
   <div class="fact-grid">
-    <div class="fact glass">
+    <div class="fact is-yes">
       <h3>Confirmed</h3>
-      <ul class="checks">
-        <li><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Windows 10 or 11, 64-bit</li>
-        <li><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A DirectX 11 graphics card</li>
-        <li><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Solo with AI friends</li>
-        <li><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A party of up to 8, joined with a 6-character code</li>
-        <li><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Filming, flexing, VYRL clips, Clout and drip</li>
-        <li><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Character creator</li>
-        <li><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Keyboard and mouse</li>
+      <ul class="lines">
+        <li>Windows 10 or 11, 64-bit</li>
+        <li>A DirectX 11 graphics card</li>
+        <li>Solo with AI friends</li>
+        <li>A party of up to 8, joined with a 6-character code</li>
+        <li>Filming, flexing, VYRL clips, Clout and drip</li>
+        <li>Character creator</li>
+        <li>Keyboard and mouse</li>
       </ul>
     </div>
-    <div class="fact glass">
+    <div class="fact is-no">
       <h3>Not announced</h3>
-      <ul class="checks q">
-        <li><i class="mk">?</i>Release date and price</li>
-        <li><i class="mk">?</i>A store page or a demo</li>
-        <li><i class="mk">?</i>Minimum PC spec (not measured yet)</li>
-        <li><i class="mk">?</i>Controller support</li>
-        <li><i class="mk">?</i>Mac, Linux, console or phone versions</li>
-        <li><i class="mk">?</i>Exporting clips outside the game (not possible today)</li>
+      <ul class="lines">
+        <li>Release date and price</li>
+        <li>A store page or a demo</li>
+        <li>Minimum PC spec (not measured yet)</li>
+        <li>Controller support</li>
+        <li>Mac, Linux, console or phone versions</li>
+        <li>Exporting clips outside the game (not possible today)</li>
       </ul>
     </div>
-    <div class="fact glass planned-box" id="roadmap">
-      <h3>Planned <span class="planned">not in the build yet</span></h3>
-      <ul class="checks p">
-        <li><i class="mk"></i>Driving cars with friends</li>
-        <li><i class="mk"></i>NPC traffic</li>
-        <li><i class="mk"></i><span>Police, with a Heat level from 0 to 5 stars
-          <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg></span></span></li>
-        <li><i class="mk"></i>Loot and cash crates</li>
-        <li><i class="mk"></i>Session Clout and NK$ cash, which can be lost when a fake is exposed</li>
-        <li><i class="mk"></i>A Steam version</li>
+    <div class="fact is-plan" id="roadmap">
+      <h3>Planned, not in the build yet</h3>
+      <ul class="lines">
+        <li>Driving cars with friends</li>
+        <li>NPC traffic</li>
+        <li>Police, with a Heat level from 0 to 5 stars</li>
+        <li>Loot and cash crates</li>
+        <li>Session Clout and NK$ cash, which can be lost when a fake is exposed</li>
+        <li>A Steam version</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- compatibility and controls, glass over a picture -->
-<div class="specs" data-tint="cyan">
-  <figure class="specs-bg par" aria-hidden="true"><img src="img/env-downtown-rain-night-s.webp" srcset="img/env-downtown-rain-night-s.webp 800w, img/env-downtown-rain-night.webp 1280w" sizes="100vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="tag">Concept art</span></figure>
-
+<!-- compatibility and controls: a spec sheet -->
+<div class="specs">
   <section class="compat" id="compat" aria-labelledby="compatH">
     <div class="head">
-      <p class="osd"><i class="rec"></i>REC · Compatibility</p>
       <h2 class="split" id="compatH">What it runs on.</h2>
     </div>
-    <dl class="spec glass up">
-      <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
-      <div><dt>Graphics</dt><dd>A DirectX 11 graphics card</dd></div>
-      <div><dt>Developed on</dt><dd>An RTX 4060</dd></div>
-      <div><dt>Minimum spec</dt><dd class="unknown">Not measured yet</dd></div>
-      <div><dt>Online</dt><dd>Online parties need an internet connection. Solo is meant to work offline (not yet confirmed on the packaged build).</dd></div>
-      <div><dt>Input</dt><dd>Keyboard and mouse. Controller support: <span class="unknown">not stated</span>.</dd></div>
-      <div><dt>Other platforms</dt><dd>No Mac, Linux, console or phone version has been announced.</dd></div>
+    <dl class="spec">
+      <div class="up"><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+      <div class="up"><dt>Graphics</dt><dd>A DirectX 11 graphics card</dd></div>
+      <div class="up"><dt>Developed on</dt><dd>An RTX 4060</dd></div>
+      <div class="up"><dt>Minimum spec</dt><dd class="unknown">Not measured yet</dd></div>
+      <div class="up"><dt>Online</dt><dd>Online parties need an internet connection. Solo is meant to work offline (not yet confirmed on the packaged build).</dd></div>
+      <div class="up"><dt>Input</dt><dd>Keyboard and mouse. Controller support: <span class="unknown">not stated</span>.</dd></div>
+      <div class="up"><dt>Other platforms</dt><dd>No Mac, Linux, console or phone version has been announced.</dd></div>
     </dl>
   </section>
 
   <section class="controls" id="controls" aria-labelledby="ctrlH">
     <div class="head">
-      <p class="osd"><i class="rec"></i>REC · Controls</p>
       <h2 class="split" id="ctrlH">The keys.</h2>
-      <p class="lede mouse-only">Press them on your keyboard: they light up here.</p>
+      <p class="lede mouse-only up">Press them on your keyboard and they answer here.</p>
     </div>
     <div class="ctrl-grid">
-      <div class="ctrl glass up"><h3>Move</h3><dl>
+      <div class="ctrl up"><h3>Move</h3><dl>
         <div><dt><kbd class="key" data-code="KeyW ArrowUp">W</kbd><kbd class="key" data-code="KeyA ArrowLeft">A</kbd><kbd class="key" data-code="KeyS ArrowDown">S</kbd><kbd class="key" data-code="KeyD ArrowRight">D</kbd></dt><dd>Move (or the arrow keys)</dd></div>
-        <div><dt><kbd class="key wide" data-code="ShiftLeft ShiftRight">Shift</kbd></dt><dd>Sprint</dd></div>
-        <div><dt><kbd class="key space" data-code="Space">Space</kbd></dt><dd>Jump</dd></div>
+        <div><dt><kbd class="key word" data-code="ShiftLeft ShiftRight">Shift</kbd></dt><dd>Sprint</dd></div>
+        <div><dt><kbd class="key word space" data-code="Space">Space</kbd></dt><dd>Jump</dd></div>
       </dl></div>
-      <div class="ctrl glass up"><h3>Film</h3><dl>
+      <div class="ctrl up"><h3>Film</h3><dl>
         <div><dt><kbd class="key" data-code="KeyF">F</kbd></dt><dd>Phone up</dd></div>
-        <div><dt><kbd class="key wide" data-code="Mouse2">Right mouse</kbd></dt><dd>Aim (hold)</dd></div>
+        <div><dt><kbd class="key word" data-code="Mouse2">Right mouse</kbd></dt><dd>Aim (hold)</dd></div>
         <div><dt><kbd class="key" data-code="KeyR">R</kbd></dt><dd>Record, then stop and post</dd></div>
         <div><dt><kbd class="key" data-code="KeyC">C</kbd></dt><dd>Comfort camera, no sway</dd></div>
       </dl></div>
-      <div class="ctrl glass up"><h3>Flex</h3><dl>
+      <div class="ctrl up"><h3>Flex</h3><dl>
         <div><dt><kbd class="key" data-code="KeyG">G</kbd></dt><dd>Make it rain</dd></div>
         <div><dt><kbd class="key" data-code="KeyE">E</kbd></dt><dd>Pose at the supercar on the pad</dd></div>
-        <div><dt><kbd class="key wide" data-code="Tab">Tab</kbd></dt><dd>Drip locker</dd></div>
+        <div><dt><kbd class="key word" data-code="Tab">Tab</kbd></dt><dd>Drip locker</dd></div>
       </dl></div>
-      <div class="ctrl glass up"><h3>Party</h3><dl>
+      <div class="ctrl up"><h3>Party</h3><dl>
         <div><dt><kbd class="key" data-code="KeyG">G</kbd></dt><dd>Make it rain flex-off</dd></div>
         <div><dt><kbd class="key" data-code="KeyE">E</kbd></dt><dd>Group supercar pose</dd></div>
         <div><dt><kbd class="key" data-code="KeyH">H</kbd></dt><dd>Shove the friend in front</dd></div>
@@ -364,66 +327,62 @@
   </section>
 </div>
 
-<!-- where to play: the viewfinder again, stop and post -->
-<section class="play" id="play" data-tint="pink" aria-labelledby="playH">
-  <div class="vf vf-end" id="endVf">
-    <div class="vf-bg par"><img src="img/key-title-backdrop-s.webp" srcset="img/key-title-backdrop-s.webp 800w, img/key-title-backdrop.webp 1280w" sizes="100vw" width="1280" height="720" alt="Concept art: a white supercar parked under a palm tree by the bay, with the city skyline lit up at dusk" loading="lazy" decoding="async"></div>
-    <div class="vf-shade" aria-hidden="true"></div>
-    <svg class="vf-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15V3h9M88 3h9v12M97 85v12h-9M12 97H3V85"/></svg>
-    <div class="osd-top" aria-hidden="true">
-      <span class="osd"><i class="rec" id="endDot"></i><span id="endState">REC</span> <b class="tc" data-tc>00:00:00:00</b></span>
-      <span class="osd clout">CLOUT THIS VISIT <b data-clout>000000</b></span>
-    </div>
-    <div class="play-copy">
-      <p class="osd"><i class="stop"></i>Stop and post</p>
-      <h2 class="big-line" id="playH">Where to play: not out yet.</h2>
-      <p>NEON KEY is in development. There is no public download, demo or store page today.</p>
-      <p>A Steam release is planned. There is no Steam page, date or price yet.</p>
-      <a class="btn ghost magnet" href="#top" data-cur="Up"><span>Back to the top</span></a>
-    </div>
-    <span class="tag vf-tag">Concept art</span>
+<!-- where to play: not out yet -->
+<section class="play" id="play" aria-labelledby="playH">
+  <div class="play-media par"><img src="img/key-title-backdrop-s.webp" srcset="img/key-title-backdrop-s.webp 800w, img/key-title-backdrop.webp 1280w" sizes="100vw" width="1280" height="720" alt="Concept art: a white supercar parked under a palm tree by the bay, with the city skyline lit up at dusk" loading="lazy" decoding="async"></div>
+  <div class="play-shade" aria-hidden="true"></div>
+  <div class="play-copy">
+    <p class="label up">Where to play</p>
+    <h2 class="split" id="playH">Not out yet.</h2>
+    <p class="up">Miami Vice is in development. There is no public download, demo or store page today.</p>
+    <p class="up">A Steam release is planned. There is no Steam page, date or price yet.</p>
+    <a class="tlink up" href="#top">Back to the top</a>
   </div>
+  <p class="play-cap">Concept art</p>
 </section>
 
 <!-- questions -->
-<section class="faq" id="faq" data-tint="cyan" aria-labelledby="faqH">
-  <div class="head">
-    <p class="osd"><i class="rec"></i>REC · Questions</p>
-    <h2 class="split" id="faqH">Asked and answered.</h2>
-  </div>
-  <div class="faq-list">
-    <details class="up"><summary data-cur="Open">Is it out?</summary><p>No. NEON KEY is in development. There is no public download, demo or store page today.</p></details>
-    <details class="up"><summary data-cur="Open">What platforms?</summary><p>Windows 10 or 11, 64-bit. A Steam release is planned. No Mac, Linux, console or phone version has been announced.</p></details>
-    <details class="up"><summary data-cur="Open">How many players?</summary><p>Up to 8 in a party. The Friendslop Edition is multiplayer-first, for 4 to 8 players. Parties have been tested with 2 to 3 players so far.</p></details>
-    <details class="up"><summary data-cur="Open">Can I play alone?</summary><p>Yes. Solo works with AI friends. Solo is meant to work offline, which is not yet confirmed on the packaged build.</p></details>
-    <details class="up"><summary data-cur="Open">Is VYRL a real social app?</summary><p>No. VYRL is the social app inside the game, and clips cannot be shared outside the game.</p></details>
-    <details class="up"><summary data-cur="Open">Are the brands real?</summary><p>No. VYRL, Velocci, Ardente, Skydeck 54, Neon Tide, Dripstep and Maison Maybe are all made up for the game.</p></details>
-    <details class="up"><summary data-cur="Open">Can I export my clips?</summary><p>No. Clips cannot be exported or shared outside the game.</p></details>
+<section class="faq" id="faq" aria-labelledby="faqH">
+  <div class="faq-grid">
+    <div class="head">
+      <h2 class="split" id="faqH">Asked and answered.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="up"><summary>Is it out?<i class="pm" aria-hidden="true"></i></summary><p>No. Miami Vice is in development. There is no public download, demo or store page today.</p></details>
+      <details class="up"><summary>What platforms?<i class="pm" aria-hidden="true"></i></summary><p>Windows 10 or 11, 64-bit. A Steam release is planned. No Mac, Linux, console or phone version has been announced.</p></details>
+      <details class="up"><summary>How many players?<i class="pm" aria-hidden="true"></i></summary><p>Up to 8 in a party; it is made multiplayer-first. Parties have been tested with 2 to 3 players so far.</p></details>
+      <details class="up"><summary>Can I play alone?<i class="pm" aria-hidden="true"></i></summary><p>Yes. Solo works with AI friends. Solo is meant to work offline, which is not yet confirmed on the packaged build.</p></details>
+      <details class="up"><summary>Is VYRL a real social app?<i class="pm" aria-hidden="true"></i></summary><p>No. VYRL is the social app inside the game, and clips cannot be shared outside the game.</p></details>
+      <details class="up"><summary>Are the brands real?<i class="pm" aria-hidden="true"></i></summary><p>No. VYRL, Velocci, Ardente, Skydeck 54, Neon Tide, Dripstep and Maison Maybe are all made up for the game.</p></details>
+      <details class="up"><summary>Can I export my clips?<i class="pm" aria-hidden="true"></i></summary><p>No. Clips cannot be exported or shared outside the game.</p></details>
+    </div>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <p class="foot-mark" aria-hidden="true">NEON KEY</p>
-  <p class="foot-note">NEON KEY is in development; everything shown can change. Every picture on this page is concept art, not gameplay.</p>
-  <p class="credits">Characters based on Sprite Fright assets (CC BY 4.0). Lilita One typeface (SIL OFL 1.1). MakeHuman / MPFB base assets (CC0).</p>
+  <div class="foot-top">
+    <p class="foot-note">Miami Vice is in development. Everything shown can change. Every picture on this page is concept art, not gameplay.</p>
+    <p class="credits">Characters based on Sprite Fright assets (CC BY 4.0). Bodoni Moda and Schibsted Grotesk typefaces (SIL OFL 1.1). MakeHuman / MPFB base assets (CC0).</p>
+  </div>
+  <p class="foot-mark" aria-hidden="true">Miami Vice</p>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Picture viewer">
   <figure>
     <img id="lbImg" src="img/keyart-marina-party-s.webp" alt="" width="1376" height="768">
-    <figcaption><span class="tag">Concept art</span> <span id="lbCap"></span></figcaption>
+    <figcaption id="lbCap"></figcaption>
   </figure>
-  <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close">&times;</button>
-  <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous picture">&larr;</button>
-  <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next picture">&rarr;</button>
+  <button class="lb-btn lb-close" type="button" id="lbClose">Close</button>
+  <div class="lb-nav">
+    <button class="lb-btn" type="button" id="lbPrev" aria-label="Previous picture">Previous</button>
+    <button class="lb-btn" type="button" id="lbNext" aria-label="Next picture">Next</button>
+  </div>
 </dialog>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/SplitText.min.js"></script>
-<script src="vendor/Flip.min.js"></script>
-<script src="vendor/DrawSVGPlugin.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script type="module" src="site.js"></script>
 </body>
