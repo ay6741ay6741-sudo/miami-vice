@@ -1,4 +1,4 @@
-/* MIAMI VICE landing page. "Luxury, allegedly": black, ivory, a high-contrast Didone, big photographs, silence.
+/* MIAMI VICE landing page. "Luxury, allegedly": black, ivory, a high-contrast Didone, big in-game pictures, silence.
    Colour comes only from the pictures. This file is the readable still page; site.js adds motion and sets every
    animated start state. */
 @font-face { font-family: "Bodoni Moda"; src: url("fonts/BodoniModa.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
@@ -39,6 +39,10 @@ p { text-wrap: pretty; }
 sup { font-size: .42em; vertical-align: .95em; line-height: 0; margin-left: .04em; }
 .ph { position: relative; overflow: hidden; background: var(--ink-2); }
 .ph img { width: 100%; height: 100%; object-fit: cover; }
+/* a slot waiting for its in-game capture (SHOTS_NEEDED.md): a plain frame with a visible label, never a stand-in */
+.ph-slot { display: grid; place-items: center; outline: 1px solid var(--hair); outline-offset: -1px;
+  background: linear-gradient(var(--hair), var(--hair)) center / 1px 100% no-repeat, linear-gradient(var(--hair), var(--hair)) center / 100% 1px no-repeat, var(--ink-2); }
+.slot-tag { position: relative; padding: 8px 12px; background: var(--ink-2); border: 1px dashed rgba(243, 239, 231, .35); border-radius: 2px; font: 500 12px/1 var(--sans); letter-spacing: .02em; color: var(--text-2); }
 figcaption { font: 500 13px/1.5 var(--sans); color: var(--mute); margin-top: 12px; }
 
 /* grain: one static film grain over everything */
@@ -92,10 +96,38 @@ figcaption { font: 500 13px/1.5 var(--sans); color: var(--mute); margin-top: 12p
 .menu-sheet a span { display: block; }
 .menu-note { margin-top: 28px; font-size: 13px; color: var(--mute); }
 
-/* hero: the yacht full bleed, the wordmark bottom-left */
+/* hero: in-game captures crossfade full bleed, the wordmark bottom-left */
 .hero { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: grid; align-content: end; padding: calc(var(--top) + 40px) var(--pad) clamp(40px, 7vh, 72px); overflow: hidden; }
 .hero-media { position: absolute; left: -2%; right: -2%; top: -6%; bottom: -6%; z-index: -2; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.hero-drift { position: absolute; inset: 0; }
+.hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; opacity: 0; filter: saturate(.82) contrast(1.06); }
+.hero-slide.is-on { opacity: 1; }
+.eyebrow { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 500 12px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--text-2); }
+.eyebrow span + span::before { content: ''; display: inline-block; width: 28px; height: 1px; margin: 0 22px 3px 0; background: var(--text-2); opacity: .5; vertical-align: middle; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px 48px; width: 100%; }
+.hero-foot .cta { margin-top: 0; }
+.hero-scroll { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; font: 500 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.hero-scroll i { display: block; width: 1px; height: 46px; background: linear-gradient(var(--ivory), transparent); transform-origin: top; animation: drop 2.4s var(--ease) infinite; }
+@keyframes drop { 0% { transform: scaleY(0); } 45% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-scroll i { animation: none; } }
+
+/* the picture chapter: stacked figures; site.js pins them into one full-screen scene */
+.cine { position: relative; background: var(--ink); }
+.cine-h { padding: var(--sec) var(--pad) 28px; max-width: 52ch; font: 500 12px/1.7 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); }
+.cine-frame { position: relative; margin: 0 0 clamp(18px, 3vw, 40px); height: 88vh; height: 88svh; overflow: hidden; }
+.cine-frame img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.05); }
+.cine-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 10, .45), rgba(10, 10, 10, 0) 30%, rgba(10, 10, 10, .15) 55%, rgba(10, 10, 10, .85)); pointer-events: none; }
+.cine-frame figcaption { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: clamp(36px, 8vh, 88px); display: flex; align-items: baseline; gap: clamp(16px, 2.4vw, 36px); overflow: hidden; padding-top: .1em; }
+.cine-n { font: 500 13px var(--sans); letter-spacing: .14em; color: var(--text-2); }
+.cine-line { display: block; font: italic 400 clamp(40px, 7.4vw, 128px)/.95 var(--display); letter-spacing: -.025em; color: var(--ivory); padding-bottom: .08em; }
+.cine-title { font-size: clamp(52px, 13.5vw, 240px); font-weight: 500; white-space: nowrap; padding-bottom: .16em; }
+@media (max-width: 600px) { .cine-frame figcaption { flex-direction: column; align-items: start; gap: 8px; } }
+.cine-tag { display: none; }
+.cine.is-pinned .cine-h { position: absolute; z-index: 3; top: calc(var(--top) + 18px); left: 0; padding: 0 var(--pad); }
+.cine.is-pinned .cine-pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.cine.is-pinned .cine-frame { position: absolute; inset: 0; height: auto; margin: 0; }
+.cine.is-pinned .cine-frame + .cine-frame { clip-path: inset(100% 0% 0% 0%); }
+.cine.is-pinned .cine-tag { display: block; position: absolute; z-index: 3; right: var(--pad); bottom: 22px; font: 500 13px var(--sans); color: var(--mute); }
 .hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 10, 10, .6) 0%, rgba(10, 10, 10, .26) 20%, rgba(10, 10, 10, .3) 40%, rgba(10, 10, 10, .66) 66%, rgba(10, 10, 10, .94) 88%, #0a0a0a 100%); }
 .hero-copy { display: grid; justify-items: start; gap: clamp(20px, 2.6vh, 28px); }
 .wordmark { font: italic 500 clamp(64px, 14.5vw, 248px)/.86 var(--display); letter-spacing: -.03em; margin: 0 0 clamp(4px, 1vh, 12px) -.04em; }
@@ -243,21 +275,6 @@ figcaption { font: 500 13px/1.5 var(--sans); color: var(--mute); margin-top: 12p
 .cat-thumbs button[aria-current]::after { transform: scaleX(1); }
 .cat-thumbs img { width: 100%; height: 100%; object-fit: cover; }
 
-/* sneak peeks */
-.peeks { position: relative; padding: var(--sec) 0; }
-.peeks .head { padding: 0 var(--pad); }
-.roll { display: flex; gap: clamp(16px, 2vw, 28px); padding: 0 var(--pad) 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
-.roll li { flex: 0 0 clamp(280px, 44vw, 720px); scroll-snap-align: center; }
-.shot { display: block; width: 100%; overflow: hidden; aspect-ratio: 16 / 9; background: var(--ink-2); }
-.shot img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); }
-.shot:hover img { scale: 1.03; }
-.roll .cap { margin-top: 12px; }
-.peeks.is-pinned { padding: 0; }
-.peeks.is-pinned .peeks-pin { height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: var(--top); }
-.peeks.is-pinned .head { margin-bottom: clamp(28px, 4vh, 48px); }
-.peeks.is-pinned .head h2 { font-size: clamp(44px, 5.6vw, 96px); }
-.peeks.is-pinned .roll { overflow: visible; width: max-content; scroll-snap-type: none; }
-
 /* the city */
 .city { position: relative; padding: var(--sec) var(--pad) clamp(72px, 9vw, 130px); background: var(--ink-2); overflow: hidden; }
 .spots { border-bottom: 1px solid var(--hair); margin-bottom: clamp(72px, 9vw, 140px); }
@@ -389,7 +406,6 @@ figcaption { font: 500 13px/1.5 var(--sans); color: var(--mute); margin-top: 12p
   .wordmark { font-size: clamp(64px, 26.5vw, 140px); line-height: .84; }
   .wordmark .wm-w { display: block; }
   .statement { font-size: 11.6vw; }
-  .roll li { flex-basis: 84vw; }
   .cat-stage { margin: 0 calc(var(--pad) * -1); }
   .wordmark .wm-w + .wm-w { padding-left: .5em; }
   .hero-facts { gap: 6px 22px; }

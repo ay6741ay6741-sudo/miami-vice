@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Didot,Bodoni 72,Georgia,serif' font-style='italic' font-size='21' fill='%23f3efe7'%3EM%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Miami Vice">
 <meta property="og:description" content="A goofy Miami-style street game about faking being rich online. In development.">
-<meta property="og:image" content="img/keyart-marina-party.webp">
+<meta property="og:image" content="img/game-bridge-dusk.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/BodoniModa-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -63,26 +63,46 @@
 </header>
 
 <main>
-<!-- hero: the yacht, full bleed, and the wordmark -->
+<!-- hero: three in-game captures crossfade slowly behind the wordmark -->
 <section class="hero" id="top" aria-labelledby="title">
   <div class="hero-media" id="heroMedia">
-    <img id="heroImg" src="img/keyart-marina-party-s.webp" srcset="img/keyart-marina-party-s.webp 800w, img/keyart-marina-party.webp 1376w" sizes="100vw" width="1376" height="768" alt="Concept art: a lit-up yacht party in a marina at night, the city skyline behind" fetchpriority="high" decoding="async">
+    <div class="hero-drift" id="heroDrift">
+      <img class="hero-slide is-on" id="heroImg" src="img/game-bridge-dusk-s.webp" srcset="img/game-bridge-dusk-s.webp 800w, img/game-bridge-dusk.webp 1920w" sizes="100vw" width="1920" height="918" alt="In-game: the Brickwell skyline at dusk across the bay, bridge piers in the water" fetchpriority="high" decoding="async">
+      <img class="hero-slide" src="img/game-avenue-yacht-s.webp" srcset="img/game-avenue-yacht-s.webp 800w, img/game-avenue-yacht.webp 1920w" sizes="100vw" width="1920" height="918" alt="" decoding="async">
+      <img class="hero-slide" src="img/game-wheel-night-s.webp" srcset="img/game-wheel-night-s.webp 800w, img/game-wheel-night.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" decoding="async">
+    </div>
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy" id="heroCopy">
+    <p class="eyebrow"><span>A game in development</span><span>Windows</span></p>
     <h1 class="wordmark" id="title"><span class="wm-w">Miami</span> <span class="wm-w">Vice</span></h1>
-    <p class="pitch">A goofy Miami-style street game about faking being rich online.</p>
+    <div class="hero-foot">
+      <p class="pitch">A goofy Miami-style street game about faking being rich online.</p>
+      <div class="cta">
+        <a class="btn magnet" href="#about">See the game</a>
+        <a class="tlink" href="#gallery">See it in-game</a>
+      </div>
+    </div>
     <ul class="hero-facts" aria-label="At a glance">
       <li>Windows</li>
       <li>Solo or a party of up to 8</li>
       <li>In development</li>
     </ul>
-    <div class="cta">
-      <a class="btn magnet" href="#about">See the game</a>
-      <a class="tlink" href="#gallery">See it in-game</a>
-    </div>
   </div>
-  <p class="hero-cap">Concept art</p>
+  <p class="hero-cap">In-game. Current build.</p>
+  <p class="hero-scroll" aria-hidden="true"><i></i>Scroll</p>
+</section>
+
+<!-- scroll cinema: four in-game captures, one line each. Without motion they simply stack. -->
+<section class="cine" id="miami" aria-labelledby="cineH">
+  <h2 class="cine-h" id="cineH">Brickwell, the downtown in the current build. In-game captures.</h2>
+  <div class="cine-pin">
+    <figure class="cine-frame"><img src="img/game-plaza-amber-s.webp" srcset="img/game-plaza-amber-s.webp 800w, img/game-plaza-amber.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Work in progress: the skate plaza at night under amber lamps, towers lit behind" loading="lazy" decoding="async"><figcaption><span class="cine-n">01</span><span class="cine-line">Every luxury has a cheap tell.</span></figcaption></figure>
+    <figure class="cine-frame"><img src="img/game-junction-night-s.webp" srcset="img/game-junction-night-s.webp 800w, img/game-junction-night.webp 1690w" sizes="100vw" width="1690" height="972" alt="In-game: a Brickwell junction at night from above, crosswalks and shop signs under the elevated rail" loading="lazy" decoding="async"><figcaption><span class="cine-n">02</span><span class="cine-line">Post it before it happens.</span></figcaption></figure>
+    <figure class="cine-frame"><img src="img/game-wheel-water-s.webp" srcset="img/game-wheel-water-s.webp 800w, img/game-wheel-water.webp 1382w" sizes="100vw" width="1382" height="1080" alt="In-game: the Ferris wheel lit across the bay at night" loading="lazy" decoding="async"><figcaption><span class="cine-n">03</span><span class="cine-line">Zero to famous.</span></figcaption></figure>
+    <figure class="cine-frame"><img src="img/game-skyline-night-s.webp" srcset="img/game-skyline-night-s.webp 800w, img/game-skyline-night.webp 1920w" sizes="100vw" width="1920" height="1080" alt="In-game: a dark crossing below the lit towers at night" loading="lazy" decoding="async"><figcaption><span class="cine-n">04</span><span class="cine-line cine-title">Miami Vice</span></figcaption></figure>
+    <p class="cine-tag" aria-hidden="true">In-game</p>
+  </div>
 </section>
 
 <!-- what it is: the luxury claim, and the fine print -->
@@ -96,8 +116,8 @@
   </div>
   <div class="claim-grid">
     <figure class="claim-fig">
-      <div class="ph pic"><img src="img/keyart-street-run-s.webp" srcset="img/keyart-street-run-s.webp 800w, img/keyart-street-run.webp 1376w" sizes="(min-width: 901px) 56vw, 100vw" width="1376" height="768" alt="Concept art: a blue supercar speeding down a palm-lined street at night" loading="lazy" decoding="async"></div>
-      <figcaption>A supercar on the strip. Concept art.</figcaption>
+      <div class="ph pic"><img src="img/game-wheel-map-s.webp" srcset="img/game-wheel-map-s.webp 800w, img/game-wheel-map.webp 1229w" sizes="(min-width: 901px) 56vw, 100vw" width="1229" height="1080" alt="In-game: a visitor map stand by the bay, the Ferris wheel lit behind it" loading="lazy" decoding="async"></div>
+      <figcaption>A visitor map by the bay. In-game.</figcaption>
     </figure>
     <div class="claims">
       <p class="claim split">The supercar<sup>*</sup></p>
@@ -117,15 +137,15 @@
       <h2 class="split" id="loopH">Film it, flex&nbsp;it, post&nbsp;it.</h2>
       <ol class="steps" id="steps">
         <li><b class="num">1</b><div><h3>Film</h3><p>Film your friends tripping over curbs.</p></div>
-          <figure class="step-fig"><div class="ph"><img src="img/game-phone-filming-s.webp" srcset="img/game-phone-filming-s.webp 800w, img/game-phone-filming.webp 1600w" sizes="(min-width: 901px) 50vw, 100vw" width="1600" height="900" alt="In-game: the phone camera held up on a Brickwell sidewalk, framing a friend, with the record button on screen" loading="lazy" decoding="async"></div><figcaption>Phone up in Brickwell. In-game.</figcaption></figure></li>
+          <figure class="step-fig"><div class="ph ph-slot"><span class="slot-tag">In-game capture coming</span></div><figcaption>The phone camera, filming an empty street.</figcaption></figure></li>
         <li><b class="num">2</b><div><h3>Flex</h3><p>Flex cash and rented supercars on camera.</p></div>
-          <figure class="step-fig"><div class="ph"><img src="img/key-night-run-s.webp" srcset="img/key-night-run-s.webp 800w, img/key-night-run.webp 1280w" sizes="(min-width: 901px) 50vw, 100vw" width="1280" height="720" alt="Concept art: supercars on a night road" loading="lazy" decoding="async"></div><figcaption>Supercars on a night road. Concept art.</figcaption></figure></li>
+          <figure class="step-fig"><div class="ph"><img src="img/game-billboard-s.webp" srcset="img/game-billboard-s.webp 800w, img/game-billboard.webp 1920w" sizes="(min-width: 901px) 50vw, 100vw" width="1920" height="864" alt="In-game: a supercar ad on a giant street screen between the towers" loading="lazy" decoding="async"></div><figcaption>A supercar on the big screen. In-game.</figcaption></figure></li>
         <li><b class="num">3</b><div><h3>Post</h3><p>Post the clip to VYRL, the in-game social app.</p></div>
-          <figure class="step-fig"><div class="ph"><img src="img/game-clip-replay-s.webp" srcset="img/game-clip-replay-s.webp 800w, img/game-clip-replay.webp 1600w" sizes="(min-width: 901px) 50vw, 100vw" width="1600" height="900" alt="In-game: the phone's clip gallery replaying a sidewalk clip, with the Clout it earned" loading="lazy" decoding="async"></div><figcaption>The clip gallery and replay. In-game.</figcaption></figure></li>
+          <figure class="step-fig"><div class="ph ph-slot"><span class="slot-tag">In-game capture coming</span></div><figcaption>The clip gallery and replay.</figcaption></figure></li>
         <li><b class="num">4</b><div><h3>Earn Clout</h3><p>Clips on VYRL earn Clout.</p></div>
-          <figure class="step-fig"><div class="ph"><img src="img/keyart-rooftop-club-s.webp" srcset="img/keyart-rooftop-club-s.webp 800w, img/keyart-rooftop-club.webp 1376w" sizes="(min-width: 901px) 50vw, 100vw" width="1376" height="768" alt="Concept art: a rooftop pool party at night" loading="lazy" decoding="async"></div><figcaption>Rooftop pool, night. Concept art.</figcaption></figure></li>
+          <figure class="step-fig"><div class="ph"><img src="img/game-fresh-sign-s.webp" srcset="img/game-fresh-sign-s.webp 800w, img/game-fresh-sign.webp 1920w" sizes="(min-width: 901px) 50vw, 100vw" width="1920" height="1080" alt="In-game: a FRESH neon sign on a plaza wall at night" loading="lazy" decoding="async"></div><figcaption>A neon wall on the skate plaza. In-game.</figcaption></figure></li>
         <li><b class="num">5</b><div><h3>Unlock drip</h3><p>Clout unlocks drip, the game's cosmetics.</p></div>
-          <figure class="step-fig"><div class="ph"><img src="img/env-garage-showroom-s.webp" srcset="img/env-garage-showroom-s.webp 800w, img/env-garage-showroom.webp 1280w" sizes="(min-width: 901px) 50vw, 100vw" width="1280" height="720" alt="Concept art: a garage showroom" loading="lazy" decoding="async"></div><figcaption>Garage showroom. Concept art.</figcaption></figure></li>
+          <figure class="step-fig"><div class="ph"><img src="img/game-market-night-s.webp" srcset="img/game-market-night-s.webp 800w, img/game-market-night.webp 1651w" sizes="(min-width: 901px) 50vw, 100vw" width="1651" height="756" alt="In-game: the night market plaza, a mural and a map kiosk" loading="lazy" decoding="async"></div><figcaption>The market plaza at night. In-game.</figcaption></figure></li>
       </ol>
       <div class="stage-bar" aria-hidden="true"><i id="stageBar"></i></div>
     </div>
@@ -182,17 +202,15 @@
     <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-skyline-aerial-s.webp" srcset="img/game-skyline-aerial-s.webp 800w, img/game-skyline-aerial.webp 1600w" sizes="100vw" width="1600" height="900" alt="In-game: Brickwell from above at night, lit towers around the bay" loading="lazy" decoding="async"></button><p class="cap">Brickwell from above. In-game.</p></li>
     <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-avenue-night-s.webp" srcset="img/game-avenue-night-s.webp 800w, img/game-avenue-night.webp 1600w" sizes="(min-width: 901px) 50vw, 100vw" width="1600" height="900" alt="In-game: a palm-lined avenue at night, wet road, shop lights" loading="lazy" decoding="async"></button><p class="cap">The avenue at night. In-game.</p></li>
     <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-wheel-bay-s.webp" srcset="img/game-wheel-bay-s.webp 800w, img/game-wheel-bay.webp 1382w" sizes="(min-width: 901px) 50vw, 100vw" width="1382" height="918" alt="In-game: the Ferris wheel across the bay at night" loading="lazy" decoding="async"></button><p class="cap">The Ferris wheel across the bay. In-game.</p></li>
-    <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-market-plaza-s.webp" srcset="img/game-market-plaza-s.webp 800w, img/game-market-plaza.webp 1600w" sizes="(min-width: 901px) 50vw, 100vw" width="1600" height="900" alt="In-game: a fruit stall and a food truck on the forecourt market" loading="lazy" decoding="async"></button><p class="cap">The forecourt market. In-game.</p></li>
+    <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-graffiti-wall-s.webp" srcset="img/game-graffiti-wall-s.webp 800w, img/game-graffiti-wall.webp 1920w" sizes="(min-width: 901px) 50vw, 100vw" width="1920" height="1080" alt="In-game: a painted wall and a FRESH sign on the skate plaza at night" loading="lazy" decoding="async"></button><p class="cap">The skate plaza wall. In-game.</p></li>
     <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-shopfronts-s.webp" srcset="img/game-shopfronts-s.webp 800w, img/game-shopfronts.webp 1600w" sizes="(min-width: 901px) 50vw, 100vw" width="1600" height="900" alt="In-game: a row of shop fronts with made-up brand signs" loading="lazy" decoding="async"></button><p class="cap">Shop fronts, all made-up brands. In-game.</p></li>
     <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-yacht-fountain-s.webp" srcset="img/game-yacht-fountain-s.webp 800w, img/game-yacht-fountain.webp 1600w" sizes="100vw" width="1600" height="612" alt="In-game: the lit fountain by the yacht bay at night, a yacht moored behind" loading="lazy" decoding="async"></button><p class="cap">The fountain by the yacht bay. In-game.</p></li>
     <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-cafe-terrace-s.webp" srcset="img/game-cafe-terrace-s.webp 800w, img/game-cafe-terrace.webp 1600w" sizes="(min-width: 901px) 50vw, 100vw" width="1600" height="900" alt="In-game: a café terrace with parasols and chairs" loading="lazy" decoding="async"></button><p class="cap">A café terrace. In-game.</p></li>
     <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-bayline-stage-s.webp" srcset="img/game-bayline-stage-s.webp 800w, img/game-bayline-stage.webp 1600w" sizes="(min-width: 901px) 50vw, 100vw" width="1600" height="900" alt="In-game: the open-air stage by the water at night" loading="lazy" decoding="async"></button><p class="cap">The stage by the water. In-game.</p></li>
-    <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-food-truck-s.webp" srcset="img/game-food-truck-s.webp 800w, img/game-food-truck.webp 1600w" sizes="(min-width: 901px) 50vw, 100vw" width="1600" height="900" alt="In-game: a lobster food truck at dusk with a menu board" loading="lazy" decoding="async"></button><p class="cap">A food truck at dusk. In-game.</p></li>
+    <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-court-dusk-s.webp" srcset="img/game-court-dusk-s.webp 800w, img/game-court-dusk.webp 1920w" sizes="(min-width: 901px) 50vw, 100vw" width="1920" height="1080" alt="In-game: a basketball court at dusk, a rainbow mural behind" loading="lazy" decoding="async"></button><p class="cap">The court at dusk. In-game.</p></li>
     <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-tower-crowns-s.webp" srcset="img/game-tower-crowns-s.webp 800w, img/game-tower-crowns.webp 1600w" sizes="(min-width: 901px) 50vw, 100vw" width="1600" height="900" alt="In-game: looking up at tower tops and palms against a blue sky" loading="lazy" decoding="async"></button><p class="cap">Tower tops, looking up. In-game.</p></li>
     <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-sunset-walk-night-s.webp" srcset="img/game-sunset-walk-night-s.webp 800w, img/game-sunset-walk-night.webp 1600w" sizes="100vw" width="1600" height="900" alt="In-game: a lit arch over the bay walk at night, the bridge behind" loading="lazy" decoding="async"></button><p class="cap">The bay walk at night. In-game.</p></li>
-    <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-palms-below-s.webp" srcset="img/game-palms-below-s.webp 800w, img/game-palms-below.webp 1600w" sizes="(min-width: 901px) 50vw, 100vw" width="1600" height="900" alt="In-game: a palm tree between towers, seen from below at night" loading="lazy" decoding="async"></button><p class="cap">Palms between the towers. In-game.</p></li>
-    <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-phone-night-s.webp" srcset="img/game-phone-night-s.webp 800w, img/game-phone-night.webp 1600w" sizes="(min-width: 901px) 50vw, 100vw" width="1600" height="900" alt="In-game: the phone camera's night mode framing two friends on the sidewalk" loading="lazy" decoding="async"></button><p class="cap">The phone's night mode. In-game.</p></li>
-    <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-avenue-balcony-s.webp" srcset="img/game-avenue-balcony-s.webp 800w, img/game-avenue-balcony.webp 1280w" sizes="100vw" width="1280" height="720" alt="In-game: the avenue from a balcony, people walking below" loading="lazy" decoding="async"></button><p class="cap">The avenue from a balcony. In-game.</p></li>
+    <li><button class="shot pic" type="button" data-cur="View"><img src="img/game-palms-below-s.webp" srcset="img/game-palms-below-s.webp 800w, img/game-palms-below.webp 1600w" sizes="100vw" width="1600" height="900" alt="In-game: a palm tree between towers, seen from below at night" loading="lazy" decoding="async"></button><p class="cap">Palms between the towers. In-game.</p></li>
   </ul>
 </section>
 
@@ -236,16 +254,16 @@
 <section class="city" id="city" aria-labelledby="cityH">
   <div class="head">
     <h2 class="split" id="cityH">Five spots to be seen.</h2>
-    <p class="lede up">The named street spots in the build today. The pictures are concept art of the city, not of the spots themselves.</p>
+    <p class="lede up">The named street spots in the build today. The pictures are in-game captures from around Brickwell, not of each named spot.</p>
   </div>
   <ul class="spots" id="spots">
-    <li><span class="spot-name">Main Character Circle</span><span class="spot-pic"><img src="img/env-arena-plaza-night-s.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span></li>
-    <li><span class="spot-name">Trip Strip</span><span class="spot-pic"><img src="img/env-neon-beach-strip-s.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span></li>
-    <li><span class="spot-name">Rental Flex Lot</span><span class="spot-pic"><img src="img/env-parking-rooftop-s.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span></li>
-    <li><span class="spot-name">Clout Row</span><span class="spot-pic"><img src="img/env-midtown-murals-s.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span></li>
-    <li><span class="spot-name">Broke Beach Promenade</span><span class="spot-pic"><img src="img/env-baywalk-night-s.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span></li>
+    <li><span class="spot-name">Main Character Circle</span><span class="spot-pic"><img src="img/game-avenue-night-s.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span></li>
+    <li><span class="spot-name">Trip Strip</span><span class="spot-pic"><img src="img/game-shopfronts-s.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span></li>
+    <li><span class="spot-name">Rental Flex Lot</span><span class="spot-pic"><img src="img/game-avenue-dusk-s.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span></li>
+    <li><span class="spot-name">Clout Row</span><span class="spot-pic"><img src="img/game-graffiti-wall-s.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span></li>
+    <li><span class="spot-name">Broke Beach Promenade</span><span class="spot-pic"><img src="img/game-sunset-walk-dusk-s.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span></li>
   </ul>
-  <div class="spot-float" id="spotFloat" aria-hidden="true"><img src="img/env-arena-plaza-night-s.webp" width="1280" height="720" alt=""></div>
+  <div class="spot-float" id="spotFloat" aria-hidden="true"><img src="img/game-avenue-night-s.webp" width="800" height="450" alt=""></div>
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marquee">
       <span>VYRL</span><span>Velocci</span><span>Ardente</span><span>Skydeck 54</span><span>Neon Tide</span><span>Dripstep</span><span>Maison Maybe</span>
@@ -338,29 +356,6 @@
   <div class="cat-foot" id="catFoot" hidden>
     <p class="cap">Made-up brand inside the game. Concept art.</p>
     <div class="cat-thumbs" id="catThumbs" aria-label="Brands"></div>
-  </div>
-</section>
-
-<!-- where it is going: the concept art camera roll -->
-<section class="peeks" id="peeks" aria-labelledby="peekH">
-  <div class="peeks-pin">
-    <div class="head">
-      <h2 class="split" id="peekH">Where it is going.</h2>
-      <p class="lede up">Concept art, not from the game: the mood the city is heading for. Tap a picture to open it.</p>
-    </div>
-    <ul class="roll" id="roll" data-gallery>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/keyart-marina-party-s.webp" srcset="img/keyart-marina-party-s.webp 800w, img/keyart-marina-party.webp 1376w" sizes="(min-width: 901px) 44vw, 84vw" width="1376" height="768" alt="Concept art: a yacht party" loading="lazy" decoding="async"></button><p class="cap">Yacht party. Concept art.</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/key-marina-party-s.webp" srcset="img/key-marina-party-s.webp 800w, img/key-marina-party.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a yacht with fireworks" loading="lazy" decoding="async"></button><p class="cap">Yacht with fireworks. Concept art.</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-nightclub-interior-s.webp" srcset="img/env-nightclub-interior-s.webp 800w, img/env-nightclub-interior.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a nightclub interior" loading="lazy" decoding="async"></button><p class="cap">Nightclub. Concept art.</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-arena-plaza-night-s.webp" srcset="img/env-arena-plaza-night-s.webp 800w, img/env-arena-plaza-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: an arena plaza at night" loading="lazy" decoding="async"></button><p class="cap">Arena plaza at night. Concept art.</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-baywalk-night-s.webp" srcset="img/env-baywalk-night-s.webp 800w, img/env-baywalk-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a baywalk at night" loading="lazy" decoding="async"></button><p class="cap">Baywalk at night. Concept art.</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-causeway-dusk-s.webp" srcset="img/env-causeway-dusk-s.webp 800w, img/env-causeway-dusk.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a causeway at dusk" loading="lazy" decoding="async"></button><p class="cap">Causeway at dusk. Concept art.</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-gas-station-night-s.webp" srcset="img/env-gas-station-night-s.webp 800w, img/env-gas-station-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a gas station at night" loading="lazy" decoding="async"></button><p class="cap">Gas station at night. Concept art.</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-heliport-dawn-s.webp" srcset="img/env-heliport-dawn-s.webp 800w, img/env-heliport-dawn.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a heliport at dawn" loading="lazy" decoding="async"></button><p class="cap">Heliport at dawn. Concept art.</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-marina-megayacht-night-s.webp" srcset="img/env-marina-megayacht-night-s.webp 800w, img/env-marina-megayacht-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a megayacht in the marina at night" loading="lazy" decoding="async"></button><p class="cap">Marina at night. Concept art.</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-penthouse-night-s.webp" srcset="img/env-penthouse-night-s.webp 800w, img/env-penthouse-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a penthouse at night" loading="lazy" decoding="async"></button><p class="cap">Penthouse at night. Concept art.</p></li>
-      <li><button class="shot" type="button" data-cur="View"><img src="img/env-rooftop-club-night-s.webp" srcset="img/env-rooftop-club-night-s.webp 800w, img/env-rooftop-club-night.webp 1280w" sizes="(min-width: 901px) 44vw, 84vw" width="1280" height="720" alt="Concept art: a rooftop club at night" loading="lazy" decoding="async"></button><p class="cap">Rooftop club at night. Concept art.</p></li>
-    </ul>
   </div>
 </section>
 
@@ -502,7 +497,7 @@
 
 <!-- where to play: not out yet -->
 <section class="play" id="play" aria-labelledby="playH">
-  <div class="play-media par"><img src="img/key-title-backdrop-s.webp" srcset="img/key-title-backdrop-s.webp 800w, img/key-title-backdrop.webp 1280w" sizes="100vw" width="1280" height="720" alt="Concept art: a white supercar parked under a palm tree by the bay, with the city skyline lit up at dusk" loading="lazy" decoding="async"></div>
+  <div class="play-media par"><img src="img/game-avenue-yacht-s.webp" srcset="img/game-avenue-yacht-s.webp 800w, img/game-avenue-yacht.webp 1920w" sizes="100vw" width="1920" height="918" alt="" loading="lazy" decoding="async"></div>
   <div class="play-shade" aria-hidden="true"></div>
   <div class="play-copy">
     <p class="label up">Where to play</p>
@@ -511,7 +506,7 @@
     <p class="up">A Steam release is planned. There is no Steam page, date or price yet.</p>
     <a class="tlink up" href="#top">Back to the top</a>
   </div>
-  <p class="play-cap">Concept art</p>
+  <p class="play-cap">In-game. Current build.</p>
 </section>
 
 <!-- questions -->

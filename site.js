@@ -72,7 +72,7 @@ lb.addEventListener('click', (e) => {
   else if (e.target.closest('#lbNext')) lbShow(lbAt + 1);
 });
 lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') lbShow(lbAt - 1); if (e.key === 'ArrowRight') lbShow(lbAt + 1); });
-// every list marked data-gallery (gallery, city, car, camera roll) opens as its own set
+// every list marked data-gallery (gallery, city, car) opens as its own set
 $$('[data-gallery]').forEach((ul) => {
   const lis = $$(':scope > li', ul);
   const list = lis.map((li) => { const img = $('img', li); return { src: full(img.getAttribute('src')), alt: img.alt, cap: $('.cap', li).textContent, w: img.width, h: img.height }; });
@@ -99,6 +99,7 @@ function motion() {
   ST.config({ ignoreMobileResize: true });
   if (window.Lenis) {
     lenis = new Lenis({ autoRaf: false, lerp: .085 });
+    window.__lenis = lenis;   // for screenshots and debugging only
     lenis.on('scroll', ST.update);
     ST.addEventListener('refresh', () => lenis.resize());   // pin spacers change the page height; keep Lenis's limit in step
     gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -109,7 +110,7 @@ function motion() {
   hero(Split);
 
   // nav: the current section is marked
-  const navMap = [['#about', '#about'], ['#game', '#about'], ['#systems', '#systems'], ['#gallery', '#gallery'], ['#world', '#world'], ['#vehicles', '#vehicles'], ['#party', '#vehicles'], ['#catalogue', '#vehicles'], ['#peeks', '#vehicles'], ['#city', '#world'], ['#devlog', '#facts'], ['#facts', '#facts'], ['.specs', '#facts'], ['#play', '#play'], ['#faq', '#play']];
+  const navMap = [['#about', '#about'], ['#game', '#about'], ['#systems', '#systems'], ['#gallery', '#gallery'], ['#world', '#world'], ['#vehicles', '#vehicles'], ['#party', '#vehicles'], ['#catalogue', '#vehicles'], ['#city', '#world'], ['#devlog', '#facts'], ['#facts', '#facts'], ['.specs', '#facts'], ['#play', '#play'], ['#faq', '#play']];
   const links = $$('.nav-links a');
   navMap.forEach(([sel, href]) => ST.create({ trigger: sel, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => { if (s.isActive) links.forEach((a) => (a.getAttribute('href') === href ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); } }));
   ST.create({ trigger: '#about', start: 'top 50%', onLeaveBack: () => links.forEach((a) => a.removeAttribute('aria-current')) });
@@ -120,21 +121,8 @@ function motion() {
   // ---- the flex catalogue slider ----
   catalogue();
 
-  // ---- sneak peeks: pinned sideways camera roll on wide screens, swipe on phones ----
-  mm.add('(min-width: 901px)', () => {
-    const sec = $('#peeks'), roll = $('#roll');
-    sec.classList.add('is-pinned');
-    const dist = () => Math.max(0, roll.offsetWidth - innerWidth);
-    const tw = gsap.to(roll, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, pin: '.peeks-pin', start: 'top top', end: () => '+=' + dist(), scrub: .8, invalidateOnRefresh: true } });
-    $$('.shot', roll).forEach((s) => {
-      gsap.fromTo(s, { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: s, containerAnimation: tw, start: 'left 100%', end: 'left 62%', scrub: true } });
-      gsap.fromTo($('img', s), { xPercent: -3, scale: 1.08 }, { xPercent: 3, scale: 1.08, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } });
-    });
-    return () => sec.classList.remove('is-pinned');
-  });
-  mm.add('(max-width: 900px)', () => {
-    $$('#roll .shot').forEach((s) => reveal(s, $('img', s), '#roll'));
-  });
+  // ---- the picture chapter: pinned, each capture wipes up over the last ----
+  cinema();
 
   // ---- the city: a picture floats near the pointer; the brand names run with the scroll ----
   city();
@@ -182,17 +170,18 @@ function hero(Split) {
     const tl = gsap.timeline({ onComplete: () => sp?.revert() });
     if (sp) gsap.set(sp.chars, { yPercent: 118 });
     html.classList.remove('intro');
-    tl.fromTo('#heroImg', { scale: 1.12 }, { scale: 1, duration: 1.55, ease: 'expo.out' }, 0)
+    tl.fromTo('#heroDrift', { scale: 1.12 }, { scale: 1, duration: 1.55, ease: 'expo.out' }, 0)
       .from('#nav', { opacity: 0, duration: 1.2, ease: 'power2.out', clearProps: 'opacity' }, .2)
       .from('.pitch, .hero-facts, .cta, .hero-cap', { y: 18, opacity: 0, duration: .95, stagger: .05, ease: 'power3.out', clearProps: 'transform,opacity' }, .45);
     if (sp) tl.to(sp.chars, { yPercent: 0, duration: 1.05, stagger: .05, ease: 'expo.out' }, .08);
   }
+  slides();
   gsap.to('#heroMedia', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('#heroCopy', { y: -60, opacity: .25, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
   if (!MOUSE) return;
   let on = true;
   ST.create({ trigger: '#top', start: 'top bottom', end: 'bottom top', onToggle: (s) => { on = s.isActive; } });
-  const x = gsap.quickTo('#heroImg', 'x', { duration: 2, ease: 'power3' }), y = gsap.quickTo('#heroImg', 'y', { duration: 2, ease: 'power3' });
+  const x = gsap.quickTo('#heroDrift', 'x', { duration: 2, ease: 'power3' }), y = gsap.quickTo('#heroDrift', 'y', { duration: 2, ease: 'power3' });
   addEventListener('pointermove', (e) => { if (on && e.pointerType === 'mouse') { x((e.clientX / innerWidth - .5) * -16); y((e.clientY / innerHeight - .5) * -10); } }, { passive: true });
 }
 
@@ -206,7 +195,7 @@ function loopScene() {
     lis.forEach((li, i) => li.append(figs[i]));
     lis.forEach((li) => {
       gsap.fromTo($$(':scope > b, :scope > div', li), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .06, ease: 'power3.out', scrollTrigger: { trigger: li, start: 'top 88%', once: true } });
-      reveal($('.ph', li), $('img', li), li);
+      reveal($('.ph', li), $('.ph > *', li), li);
     });
     return;
   }
@@ -224,7 +213,7 @@ function loopScene() {
     }
     gsap.set(figs[i], { autoAlpha: 1, zIndex: ++z, overwrite: true });
     gsap.fromTo($('.ph', figs[i]), { clipPath: i > prev ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.out', overwrite: true });
-    gsap.fromTo($('img', figs[i]), { scale: 1.08 }, { scale: 1, duration: 1.4, ease: 'expo.out', overwrite: true });
+    gsap.fromTo($('.ph > *', figs[i]), { scale: 1.08 }, { scale: 1, duration: 1.4, ease: 'expo.out', overwrite: true });
     gsap.fromTo($('figcaption', figs[i]), { opacity: 0 }, { opacity: 1, duration: .8, delay: .25, overwrite: true });
   };
   setStep(0);
@@ -400,4 +389,47 @@ function liquidCursor() {
     drop.style.transform = `translate3d(${clamp(D.x - H.x, -100, 100)}px,${clamp(D.y - H.y, -100, 100)}px,0) scale(${labelOn ? 0 : 1})`;
     labX(H.x); labY(H.y);
   });
+}
+
+// Hero captures: each holds a few seconds with a slow push-in, then dissolves into the next. Pauses off screen.
+function slides() {
+  const imgs = $$('.hero-slide');
+  if (imgs.length < 2) return;
+  const n = imgs.length, step = 6.5;
+  gsap.set(imgs, { opacity: (i) => (i ? 0 : 1), zIndex: (i) => i });
+  const tl = gsap.timeline({ repeat: -1 });
+  imgs.forEach((img, i) => {
+    const t = i * step, next = imgs[(i + 1) % n];
+    tl.fromTo(img, { scale: 1.08 }, { scale: 1, duration: step + 1.8, ease: 'none', immediateRender: false }, t);
+    // the next capture dissolves in on top; the first one is lifted above the last so the loop closes cleanly
+    if (i === n - 1) tl.set(next, { zIndex: n, scale: 1.08 }, t + step - 1.8);
+    tl.to(next, { opacity: 1, duration: 1.8, ease: 'power2.inOut' }, t + step - 1.8);
+    if (i < n - 1) tl.set(img, { opacity: 0 }, t + step);
+  });
+  tl.set(imgs, { opacity: (i) => (i ? 0 : 1), zIndex: (i) => i }, n * step);
+  ST.create({ trigger: '#top', start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? tl.play() : tl.pause()) });
+}
+
+// The picture chapter. Pinned: every capture wipes up from below over the last while its line rises in.
+// Under reduced motion this never runs and the four figures simply stack (see .cine in site.css).
+function cinema() {
+  const sec = $('#miami'); if (!sec) return;
+  const frames = $$('.cine-frame', sec);
+  sec.classList.add('is-pinned');
+  const tl = gsap.timeline({ scrollTrigger: { trigger: sec, pin: '.cine-pin', start: 'top top', end: () => '+=' + innerHeight * frames.length * .9, scrub: .6, invalidateOnRefresh: true,
+    // a stop mid-wipe would hold two captures split by a hard seam, so the scroll settles on whole frames
+    snap: { snapTo: 'labels', inertia: false, delay: .12, duration: { min: .25, max: .7 }, ease: 'power2.inOut' } } });
+  tl.addLabel('start', 0);
+  frames.forEach((f, i) => {
+    const img = $('img', f), line = $$('figcaption > span', f);
+    if (i) {
+      tl.fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power2.inOut' }, i)
+        .fromTo(img, { scale: 1.25, yPercent: 6 }, { scale: 1.04, yPercent: 0, duration: 1, ease: 'power2.out' }, i)
+        .to($('img', frames[i - 1]), { scale: .94, opacity: .35, duration: 1, ease: 'power2.inOut' }, i);
+    } else tl.fromTo(img, { scale: 1.12 }, { scale: 1.04, duration: 1, ease: 'none' }, 0);
+    tl.fromTo(line, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .5, stagger: .06, ease: 'power3.out' }, i + .45);
+    if (i < frames.length - 1) tl.to(line, { yPercent: -110, opacity: 0, duration: .35, ease: 'power2.in' }, i + 1.05);
+    tl.addLabel('f' + i, i + .95);
+  });
+  tl.to({}, { duration: .5 }).addLabel('end');
 }
