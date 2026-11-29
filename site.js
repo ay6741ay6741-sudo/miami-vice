@@ -46,7 +46,7 @@ document.addEventListener('click', (e) => {
   el.focus({ preventScroll: true });
 });
 
-// picture viewer: the camera roll, and the posters of the flex catalogue
+// picture viewer: the picture lists, and the posters of the flex catalogue
 const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
 let lbList = [], lbAt = 0;
 const full = (src) => src.replace(/-s\.webp$/, '.webp');
@@ -72,8 +72,12 @@ lb.addEventListener('click', (e) => {
   else if (e.target.closest('#lbNext')) lbShow(lbAt + 1);
 });
 lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') lbShow(lbAt - 1); if (e.key === 'ArrowRight') lbShow(lbAt + 1); });
-const rollList = $$('#roll li').map((li) => { const img = $('img', li); return { src: full(img.getAttribute('src')), alt: img.alt, cap: $('.cap', li).textContent, w: img.width, h: img.height }; });
-$$('#roll .shot').forEach((b, i) => b.addEventListener('click', () => lbOpen(rollList, i)));
+// every list marked data-gallery (gallery, city, car, camera roll) opens as its own set
+$$('[data-gallery]').forEach((ul) => {
+  const lis = $$(':scope > li', ul);
+  const list = lis.map((li) => { const img = $('img', li); return { src: full(img.getAttribute('src')), alt: img.alt, cap: $('.cap', li).textContent, w: img.width, h: img.height }; });
+  lis.forEach((li, i) => $('.shot', li).addEventListener('click', () => lbOpen(list, i)));
+});
 
 // keys answer when the same key is pressed on the visitor's keyboard
 const keyMap = new Map();
@@ -105,7 +109,7 @@ function motion() {
   hero(Split);
 
   // nav: the current section is marked
-  const navMap = [['#about', '#about'], ['#game', '#about'], ['#features', '#features'], ['#catalogue', '#features'], ['#peeks', '#peeks'], ['#city', '#city'], ['#facts', '#compat'], ['.specs', '#compat'], ['#play', '#play'], ['#faq', '#play']];
+  const navMap = [['#about', '#about'], ['#game', '#about'], ['#systems', '#systems'], ['#gallery', '#gallery'], ['#world', '#world'], ['#vehicles', '#vehicles'], ['#party', '#vehicles'], ['#catalogue', '#vehicles'], ['#peeks', '#vehicles'], ['#city', '#world'], ['#devlog', '#facts'], ['#facts', '#facts'], ['.specs', '#facts'], ['#play', '#play'], ['#faq', '#play']];
   const links = $$('.nav-links a');
   navMap.forEach(([sel, href]) => ST.create({ trigger: sel, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => { if (s.isActive) links.forEach((a) => (a.getAttribute('href') === href ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); } }));
   ST.create({ trigger: '#about', start: 'top 50%', onLeaveBack: () => links.forEach((a) => a.removeAttribute('aria-current')) });

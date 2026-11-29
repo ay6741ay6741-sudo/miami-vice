@@ -153,6 +153,61 @@ figcaption { font: 500 13px/1.5 var(--sans); color: var(--mute); margin-top: 12p
 .feat-list p { margin-top: 8px; color: var(--text-2); font-size: 16px; max-width: 46ch; }
 .keys { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 160px; padding-top: 2px; }
 
+/* status labels: hairline tags, ivory for shipped, dashed for in development, grey for planned */
+.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border: 1px solid rgba(243, 239, 231, .4); border-radius: 2px; font: 500 12px/1 var(--sans); letter-spacing: .02em; color: var(--ivory); white-space: nowrap; vertical-align: middle; }
+.tag-dev { border-style: dashed; color: var(--text-2); }
+.tag-plan { border-color: var(--hair); color: var(--mute); }
+.legend { display: flex; flex-wrap: wrap; gap: 12px clamp(24px, 3vw, 48px); font-size: 14px; color: var(--mute); }
+.legend li { display: flex; align-items: center; gap: 10px; }
+.feat-list .tag { margin-bottom: 14px; }
+.label .tag { margin-right: 10px; }
+.status-list li { display: flex; align-items: baseline; gap: 12px; }
+.status-list .tag { flex: none; translate: 0 -2px; }
+.fine-note { font-size: 14px; color: var(--mute); }
+
+/* the gallery: in-game captures, two up, every fifth full width */
+.gallery { padding: var(--sec) var(--pad); }
+.gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 28px); }
+.gal li:nth-child(5n+1), .gal li:last-child:nth-child(even) { grid-column: 1 / -1; }
+.gal li:nth-child(5n+1) .shot, .gal li:last-child:nth-child(even) .shot { aspect-ratio: 21 / 9; }
+.gal .cap, .pair .cap, .map-pic .cap, .drive-pic .cap { margin-top: 12px; }
+
+/* the world */
+.world { padding: var(--sec) var(--pad); border-top: 1px solid var(--hair); }
+.stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--hair); margin-bottom: clamp(56px, 7vw, 112px); }
+.stats div { padding: 22px 16px 0 0; }
+.stats dt { font: 400 clamp(48px, 5.6vw, 96px)/1 var(--display); letter-spacing: -.025em; font-variant-numeric: lining-nums; }
+.stats dd { margin-top: 10px; font-size: 14px; color: var(--mute); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-bottom: clamp(56px, 7vw, 112px); }
+.map-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.map-copy { display: grid; gap: 18px; }
+.map-copy h3 { font: 400 clamp(32px, 3.2vw, 52px)/1 var(--display); letter-spacing: -.02em; }
+.map-copy p { color: var(--text-2); }
+.map-copy p .key { vertical-align: middle; margin: 0 2px; }
+.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; margin-top: 8px; }
+.places li { font-size: 15px; padding: 10px 0; color: var(--text-2); }
+
+/* driving */
+.drive { padding: var(--sec) var(--pad); }
+.drive-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.drive-copy { display: grid; gap: 18px; }
+.drive-copy h3 { margin-top: 22px; }
+.drive-keys { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.drive-keys div { display: flex; align-items: center; gap: 10px; }
+.drive-keys dd { color: var(--text-2); font-size: 15px; }
+
+/* multiplayer */
+.party { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding: var(--sec) var(--pad); background: var(--ink-2); overflow: hidden; }
+.party-num { font: italic 400 clamp(220px, 34vw, 560px)/.8 var(--display); letter-spacing: -.04em; text-align: center; font-variant-numeric: lining-nums; }
+.party-copy { display: grid; gap: clamp(20px, 2.4vw, 32px); }
+
+/* the dev log */
+.devlog { padding: var(--sec) var(--pad); background: var(--ink-2); }
+.log-list { border-bottom: 1px solid var(--hair); max-width: 1100px; }
+.log-list li { display: grid; grid-template-columns: minmax(120px, 2fr) minmax(0, 7fr); gap: 24px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--hair); }
+.log-list time { font: italic 400 clamp(24px, 2.2vw, 34px)/1 var(--display); }
+.log-list p { color: var(--text-2); max-width: 64ch; }
+
 /* the flex catalogue */
 .cat { position: relative; padding: var(--sec) var(--pad); }
 .cat-bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(36px, 4vw, 56px); }
@@ -223,12 +278,12 @@ figcaption { font: 500 13px/1.5 var(--sans); color: var(--mute); margin-top: 12p
 
 /* confirmed, not announced, planned */
 .facts { padding: var(--sec) var(--pad); }
-.fact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 4vw, 72px); }
+.fact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(56px, 6vw, 112px) clamp(32px, 4vw, 72px); }
 .fact h3 { margin-bottom: 18px; }
 .lines { border-bottom: 1px solid var(--hair); }
 .lines li { padding: 14px 0; border-top: 1px solid var(--hair); font-size: 16px; line-height: 1.5; }
 .is-yes li { color: var(--ivory); }
-.is-no li { color: var(--text-2); }
+.is-no li, .is-dev li { color: var(--text-2); }
 .is-plan h3, .is-plan li { color: var(--mute); }
 
 /* compatibility and controls */
@@ -322,6 +377,12 @@ figcaption { font: 500 13px/1.5 var(--sans); color: var(--mute); margin-top: 12p
   .cat-word { bottom: 16%; }
   .cat-copy { left: 20px; right: 20px; bottom: 20px; max-width: none; }
   .spec div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .gal, .pair { grid-template-columns: minmax(0, 1fr); }
+  .gal li:nth-child(5n+1) .shot, .gal li:last-child:nth-child(even) .shot { aspect-ratio: 16 / 9; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats div { padding-bottom: 22px; }
+  .map-row, .drive-grid, .party { grid-template-columns: minmax(0, 1fr); }
+  .party-num { text-align: left; font-size: clamp(180px, 52vw, 320px); }
   .play-cap { top: calc(var(--top) + 16px); bottom: auto; }
 }
 @media (max-width: 600px) {
@@ -341,6 +402,10 @@ figcaption { font: 500 13px/1.5 var(--sans); color: var(--mute); margin-top: 12p
   .cat-thumbs { gap: 6px; }
   .cat-thumbs button { width: 40px; }
   .faq details p { padding-right: 0; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .places { grid-template-columns: minmax(0, 1fr); }
+  .log-list li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .status-list li { flex-direction: column; gap: 8px; }
 }
 @media (hover: none) { .mouse-only { display: none; } }
 @media (prefers-reduced-motion: reduce) {
